@@ -3,7 +3,7 @@
   /* 윌체어: 준비 중 안내 */
   (function(){
     var st=document.createElement('style');
-    st.textContent='.soon-toast{position:fixed;left:50%;bottom:48px;transform:translate(-50%,12px);background:rgba(29,29,31,.94);color:#fff;font-size:14px;font-weight:600;letter-spacing:-.01em;padding:13px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 32px)}.soon-toast.on{opacity:1;transform:translate(-50%,0)}';
+    st.textContent='.soon-toast{position:fixed;left:50%;bottom:3rem;transform:translate(-50%,.75rem);background:rgba(29,29,31,.94);color:#fff;font-size:.875rem;font-weight:600;letter-spacing:-.01em;padding:.8125rem 1.375rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 2rem)}.soon-toast.on{opacity:1;transform:translate(-50%,0)}';
     document.head.appendChild(st);
     var t=document.createElement('div');t.className='soon-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.textContent='이 프로젝트는 아직 준비 중입니다';document.body.appendChild(t);
     var tm=null;
@@ -78,9 +78,12 @@
   });
   function shape(fb){
     var fd=fb.parentNode,cs=getComputedStyle(fd);
-    var tw=parseFloat(cs.getPropertyValue('--tabW'))||120,th=parseFloat(cs.getPropertyValue('--tabH'))||46,rb=parseFloat(cs.getPropertyValue('--rb'))||30;
+    /* sizes are in rem (see css/style.css): convert custom-property strings like "7.5rem" to px */
+    var fs=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,s=fs/16;
+    function len(name,def){var v=cs.getPropertyValue(name).trim(),n=parseFloat(v);if(isNaN(n))return def*s;return /rem$/.test(v)?n*fs:n;}
+    var tw=len('--tabW',120),th=len('--tabH',46),rb=len('--rb',30);
     var w=fb.offsetWidth,h=fb.offsetHeight;if(!w||!h)return;
-    var rt=15,rc=16;
+    var rt=15*s,rc=16*s;
     var d='M0 '+rt+' A'+rt+' '+rt+' 0 0 1 '+rt+' 0 L'+(tw-rt)+' 0 A'+rt+' '+rt+' 0 0 1 '+tw+' '+rt+
       ' L'+tw+' '+(th-rc)+' A'+rc+' '+rc+' 0 0 0 '+(tw+rc)+' '+th+' L'+(w-rb)+' '+th+
       ' A'+rb+' '+rb+' 0 0 1 '+w+' '+(th+rb)+' L'+w+' '+(h-rb)+' A'+rb+' '+rb+' 0 0 1 '+(w-rb)+' '+h+
@@ -257,7 +260,7 @@
   /* POPPIN: transparent bar over hero */
   (function(){
     var bar=document.querySelector('.bar');if(!bar)return;
-    function u(){if(location.hash!=='#poppin'){bar.classList.remove('over');return}bar.classList.toggle('over',window.scrollY<window.innerWidth/1920*934-70)}
+    function u(){if(location.hash!=='#poppin'){bar.classList.remove('over');return}bar.classList.toggle('over',window.scrollY<window.innerWidth/1920*934-70*(parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1))}
     window.addEventListener('scroll',u,{passive:true});window.addEventListener('hashchange',function(){setTimeout(u,60)});window.addEventListener('resize',u);u();
   })();
 

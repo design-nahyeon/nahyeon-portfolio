@@ -10,7 +10,7 @@
       selImg:'s03_sel',chips:[[0.0893,0.3867,0.256,0.0493],[0.3667,0.3867,0.256,0.0493],[0.644,0.3867,0.256,0.0493],[0.0453,0.4951,0.4853,0.0493],[0.552,0.4951,0.4027,0.0493],[0.0707,0.564,0.4667,0.0493],[0.5587,0.564,0.3707,0.0493]],
       cta:[.05,.862,.894,.064],ctaTo:'s04',ctaText:'다음'},
     s04:{fixed:1,img:'s04b',selImg:'s04_sel',chipsOn:[0,1,2,4,8],chips:[[0.0427,0.3867,0.304,0.0499],[0.3707,0.3861,0.2587,0.0505],[0.6533,0.3867,0.304,0.0493],[0.1373,0.4606,0.3973,0.0493],[0.56,0.46,0.304,0.0499],[0.1147,0.5339,0.4107,0.0499],[0.552,0.5339,0.3333,0.0499],[0.1013,0.6078,0.256,0.0493],[0.384,0.6071,0.224,0.0505],[0.6347,0.6078,0.264,0.0499],[0.0773,0.6817,0.2667,0.0493],[0.3707,0.6817,0.224,0.0493],[0.6213,0.6817,0.3013,0.0493]],hs:[{r:[.8,.06,.15,.06],to:'s05'},{r:[.05,.86,.89,.07],to:'s05',btn:1},{r:[.02,.06,.14,.07],to:'s03'}]},
-    s05:{gnb:'home',main:1,cs:[{y:867,i:'car_hot5',w:972},{y:1133,i:'car_end5',w:808},{y:1399,i:'car_new5',w:972}],sb:1,bottom:100,hs:[]},
+    s05:{gnb:'home',main:1,cats:{band:[1356,60],cy:1390.5,xs:[87.5,199.5,312,423.5,535.5,647.5],t:['패션/뷰티','가구/소품','식품/음료','게임','캐릭터','추가하기']},cs:[{y:867,i:'car_hot5',w:972},{y:1133,i:'car_end5',w:808},{y:1399,i:'car_new5',w:972}],sb:1,bottom:100,hs:[]},
     s06:{s6:1,gnb:'search',title:['팝업 찾기',55],top:100,bottom:100,hs:[],nav:{1:'s06',2:'s08'}},
     s07:{topCar:1,chk2:[40/750,2870/4232,40/750,40/4232],hs:[{r:[36/750,2858/4232,380/750,64/4232],chk2t:1}],swipe:'s06',hint:1,rv:1,sb:1,sbScroll:1,star:[289/375,600/2116,36/375,36/2116]},
     s08:{gnb:'fav',title:['관심 팝업',52],top:100,bottom:100,hs:[],nav:{1:'s06',2:'s08'},s8:1,car:1},
@@ -31,6 +31,19 @@
   var chev='<svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
   function pct(v){return (v*100).toFixed(3)+'%';}
   function box(el,r){el.style.left=pct(r[0]);el.style.top=pct(r[1]);el.style.width=pct(r[2]);el.style.height=pct(r[3]);}
+  /* selected-chip boxes in s03_sel/s04_sel image px [x,y,w,h]: the outer edge of the baked 2px outline, measured per chip
+     (scan of the centre row/column for the line colour). css .chipsel.on draws its border exactly on this box. */
+  var SELPX={
+    s03:[[67,628,192,80],[275,628,192,80],[483,628,192,80],[34,804,364,80],[414,804,302,80],[53,916,350,80],[419,916,278,80]],
+    s04:[[32,628,228,81],[278,627,194,82],[490,628,228,80],[103,748,298,80],[420,747,228,81],[86,867,308,81],[414,867,250,81],[76,987,192,80],[288,986,168,82],[476,987,198,81],[58,1107,200,80],[278,1107,168,80],[466,1107,226,80]]
+  };
+  function selRect(id,ci,c){var p=SELPX[id]&&SELPX[id][ci];return p?[p[0]/750,p[1]/1624,p[2]/750,p[3]/1624]:c;}
+  /* category labels baked into a screen image: cover the label band (white) and draw the labels as text.
+     c = {band:[top,height], cy:label centre y, xs:[centre x...], t:[label...]}, all in image px of an iw x ih image */
+  function mkCats(c,iw,ih){var f=document.createDocumentFragment(),cv=document.createElement('div');cv.className='catc';
+    cv.style.top=(c.band[0]/ih*100)+'%';cv.style.height=(c.band[1]/ih*100)+'%';f.appendChild(cv);
+    c.t.forEach(function(t,i){var l=document.createElement('span');l.className='catl';l.textContent=t;l.style.left=(c.xs[i]/iw*100)+'%';l.style.top=(c.cy/ih*100)+'%';f.appendChild(l);});
+    return f;}
   function hot(h){var e=document.createElement('div');e.className='hs hint'+(h.btn?' btn':'');box(e,h.r);
     e.addEventListener('click',function(ev){ev.stopPropagation();if(h.send){sendLink();return;}if(h.chktoggle){toggleChk();return;}if(h.chk2t){toggleChk2();return;}if(h.sheet){closeSheet();return;}if(h.toast)say(h.toast);if(h.to)go(h.to);if(h.after){setStep(h.after[0],h.after[1]);setFin(h.after[0],true);}});return e;}
   function build(id){
@@ -41,6 +54,7 @@
     if(!d.fixed){inn.style.aspectRatio='375 / '+H[id];}
     if(d.s8){buildS8(inn,url,d.s8);inn.style.aspectRatio='auto';}else if(d.s6){buildS6(inn,url,d);inn.style.aspectRatio='auto';}else{inn.appendChild(img);if(d.pad){padImg(inn,img,id,d.pad);}}
     if(d.cs){d.cs.forEach(function(c){inn.appendChild(mkStrip(c.i,c.w,c.y,H[id]+(d.pad||0)));});}
+    if(d.cats){inn.appendChild(mkCats(d.cats,750,H[id]*2));}
     if(d.main){var mc=mkMain(H[id]+(d.pad||0));inn.appendChild(mc);inn.appendChild(mkDots(mc,H[id]+(d.pad||0)));}
     if(id==='s11'){sheetSplit(inn,img,sc);}
     if(d.rv){buildRev(inn,H[id]);}
@@ -52,11 +66,12 @@
     if(d.chat){buildChat(inn);}
     if(d.zone){inn.appendChild(ZONES[d.zone]());}
     if(d.chz){inn.appendChild(buildChips(H[id]));}
-    if(d.gnb&&d.bottom){var gc=document.createElement('div');gc.className='cover';gc.style.cssText='top:auto;bottom:0;height:'+px(102);inn.appendChild(gc);}
+    if(d.gnb&&d.bottom){var gc=document.createElement('div');gc.className='cover';gc.style.cssText='top:auto;bottom:0;height:calc(102px*var(--k))';/* not px(): cqw here has no container and would resolve against the browser viewport */inn.appendChild(gc);}
     (d.hs||[]).forEach(function(h){inn.appendChild(hot(h));});
     (d.chips||[]).forEach(function(c,ci){
       var hs=document.createElement('div');hs.className='hs hint';box(hs,c);
-      var sel=document.createElement('div');sel.className='chipsel';box(sel,c);if(d.selImg){sel.style.backgroundImage='url(img/'+d.selImg+'.webp)';sel.style.backgroundSize=(100/c[2])+'% '+(100/c[3])+'%';sel.style.backgroundPosition=(c[0]/(1-c[2])*100)+'% '+(c[1]/(1-c[3])*100)+'%';sel.style.backgroundRepeat='no-repeat';}if(d.chipsOn&&d.chipsOn.indexOf(ci)>=0){sel.classList.add('on');sel.dataset.init='1';}
+      var g=selRect(id,ci,c);
+      var sel=document.createElement('div');sel.className='chipsel';box(sel,g);if(d.selImg){sel.style.backgroundImage='url(img/'+d.selImg+'.webp)';sel.style.backgroundSize=(100/g[2])+'% '+(100/g[3])+'%';sel.style.backgroundPosition=(g[0]/(1-g[2])*100)+'% '+(g[1]/(1-g[3])*100)+'%';sel.style.backgroundRepeat='no-repeat';}if(d.chipsOn&&d.chipsOn.indexOf(ci)>=0){sel.classList.add('on');sel.dataset.init='1';}
       hs.addEventListener('click',function(){sel.classList.toggle('on');syncCta(sc);});
       inn.appendChild(sel);inn.appendChild(hs);
     });
@@ -200,10 +215,21 @@
     var c=document.createElement('div');c.className='car';c.style.top=(y/Hh*100)+'%';c.style.height=(190/Hh*100)+'%';
     var t=document.createElement('div');t.className='ct';var im=document.createElement('img');im.src='img/'+img+'.webp';im.alt='';im.draggable=false;im.style.height='100%';im.style.width=(w/3.75)+'cqw';im.style.maxWidth='none';t.appendChild(im);c.appendChild(t);dragify(c);return c;
   }
+  /* main carousel cards (s05): text-free images (img/mc*.webp, 548x684 = 274x342pt @2x) + HTML text. dark:1 = dark text on a light image */
+  var MAIN=[
+    {img:'mc1',t:'껌깡지 팝업스토어 : 더현대',d:'26.06.10 - 26.06.23',a:'서울시 영등포구 더현대 4층',dark:1},
+    {img:'mc2',t:'Glow Atelier POP UP',d:'26.06.10 - 26.06.23',a:'서울 성동구 아차산로 18'},
+    {img:'mc3',t:'THREAD ROOM in 성수',d:'26.06.11 - 26.06.24',a:'서울시 성동구 아차산로 100'},
+    {img:'mc4',t:'STAYFORM × 취향의 온도 in 성수',d:'26.06.12 - 26.06.30',a:'서울시 성동구 7길 2 1층'},
+    {img:'mc5',t:'<산타의 선물 공장> 팝업스토어',d:'26.06.12 - 26.06.30',a:'서울시 성동구 연무장3길 13'}
+  ];
   function mkMain(Hh){
     var c=document.createElement('div');c.className='car cmain';c.dataset.main='1';c.style.top=(185/Hh*100)+'%';c.style.height=(342/Hh*100)+'%';
     var t=document.createElement('div');t.className='ct';
-    for(var i=1;i<=6;i++){var d=document.createElement('div');d.className='tl';d.style.backgroundImage='url(img/m'+i+'.webp)';t.appendChild(d);}
+    MAIN.forEach(function(m){var d=document.createElement('div');d.className='tl';d.style.backgroundImage='url(img/'+m.img+'.webp)';
+      var x=document.createElement('div');x.className='tlx'+(m.dark?' dark':'');
+      [['b',m.t],['span',m.d],['span',m.a]].forEach(function(p){var e=document.createElement(p[0]);e.textContent=p[1];x.appendChild(e);});
+      d.appendChild(x);t.appendChild(d);});
     c.appendChild(t);dragify(c);return c;
   }
   function initMain(sc){var c=sc.querySelector('.cmain');if(c)requestAnimationFrame(function(){c.scrollLeft=572*c.clientWidth/375;});}
@@ -437,7 +463,7 @@
   }
   function nudge(sc){
     if(reduce||sc===els.s17)return;var c=sc.querySelector('.car:not([data-main])');if(!c)return;
-    setTimeout(function(){c.scrollTo({left:56,behavior:'smooth'});setTimeout(function(){c.scrollTo({left:0,behavior:'smooth'});},900);},700);
+    setTimeout(function(){c.scrollTo({left:56*rs(),behavior:'smooth'});setTimeout(function(){c.scrollTo({left:0,behavior:'smooth'});},900);},700);
   }
   function markSteps(id){
     var f=(FLOWS[sect]&&FLOWS[sect].map[id]!=null)?sect:FLOW_OF[id];if(f==null)return;var n=FLOWS[f].map[id];if(f===3&&id==='s06'&&saved)n=2;
@@ -551,14 +577,17 @@
   });
   screen.addEventListener('pointerdown',function(){if(ap)apStop();},true);
   var stage=R.getElementById('pstage');
-  function fit(){var k=Math.max(.62,Math.min(1,(window.innerHeight-215)/(812+24)));stage.style.setProperty('--k',k);}
+  /* site scale from css/style.css (html font-size / 16): 1 on mobile, .8 on desktop.
+     --k is computed as if the page were zoomed by s, then multiplied by s, so the phone shrinks with the rest of the page. */
+  function rs(){return parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1;}
+  function fit(){var s=rs(),k=s*Math.max(.62,Math.min(1,(window.innerHeight/s-215)/(812+24)));stage.style.setProperty('--k',k);}
   fit();window.addEventListener('resize',fit);
   var zoomB=R.getElementById('zoom'),zm=null,phoneEl=R.querySelector('.phone'),phoneHome=phoneEl.parentNode;
-  function zfit(){if(!zm)return;var k=Math.max(.7,Math.min(1.5,(window.innerHeight-130)/836));zm.style.setProperty('--k',k);
+  function zfit(){if(!zm)return;var s=rs(),k=s*Math.max(.7,Math.min(1.5,(window.innerHeight/s-130)/836));zm.style.setProperty('--k',k);
     var W=window.innerWidth,Hh=window.innerHeight,dim=zm.querySelector('.zdim'),pi=R.querySelector('.pinfo').getBoundingClientRect();
-    var x0=Math.max(0,pi.left-20),x1=pi.right+16,y0=Math.max(0,pi.top-16),y1=Math.min(Hh,pi.bottom+16);
+    var x0=Math.max(0,pi.left-20),x1=pi.right+16*s,y0=Math.max(0,pi.top-16),y1=Math.min(Hh,pi.bottom+16);
     dim.style.clipPath='';
-    if(W-x1>=375*k+110&&pi.bottom>0&&pi.top<Hh){zm.style.paddingLeft=x1+'px';}
+    if(W-x1>=375*k+110*s&&pi.bottom>0&&pi.top<Hh){zm.style.paddingLeft=x1+'px';}
     else{zm.style.paddingLeft='';}}
   function zoomClose(){if(!zm)return;phoneHome.insertBefore(phoneEl,zoomB.nextSibling);zm.remove();zm=null;fit();window.removeEventListener('keydown',zkey);window.removeEventListener('resize',zfit);window.removeEventListener('scroll',zfit);}
   function zkey(e){if(e.key==='Escape')zoomClose();}
