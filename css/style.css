@@ -58,7 +58,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo i::before{content:"";position:absolute;left:-.09375rem;top:-.375rem;width:.625rem;height:.3125rem;border:.09375rem solid var(--ink);border-bottom:0;border-radius:.1875rem .1875rem 0 0;background:var(--bg)}
 .logo i::after{content:"";position:absolute;right:.1875rem;top:.1875rem;width:.3125rem;height:.3125rem;border-radius:50%;background:var(--accent)}
 .nav{display:flex;gap:.25rem;align-items:center}
-.nav a{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .625rem;color:var(--ink2);border-radius:.25rem;transition:color .15s,background .15s}
+.nav a{white-space:nowrap;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:.5rem .625rem;color:var(--ink2);border-radius:.25rem;transition:color .15s,background .15s}
 .nav a:hover{color:var(--ink);background:var(--surface)}
 .progress{position:absolute;left:0;bottom:-.0625rem;height:.125rem;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 
@@ -334,7 +334,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 
 /* ===== Home v5 (from Figma main) ===== */
-:root{--go:#B9B9BA;--card:#FBFCFC;--ph:#8B8B8D;--seg:rgba(255,255,255,.55);--seg-on:#FBFCFC;--hero-accent:#12BBDD}
+:root{--go:#B9B9BA;--card:#FBFCFC;--ph:#8B8B8D;--seg:#E0E1E3;--seg-on:#FBFCFC;--hero-accent:#12BBDD}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--go:#76767C;--card:#17181C;--ph:#2A2B31;--seg:rgba(255,255,255,.07);--seg-on:rgba(255,255,255,.18);--fd1:rgba(255,255,255,.11);--fd2:rgba(255,255,255,.05);--fd-rim:rgba(255,255,255,.22);--fd-sh:rgba(0,0,0,.55)}}
 :root[data-theme="dark"]{--go:#76767C;--card:#17181C;--ph:#2A2B31;--seg:rgba(255,255,255,.07);--seg-on:rgba(255,255,255,.18);--fd1:rgba(255,255,255,.11);--fd2:rgba(255,255,255,.05);--fd-rim:rgba(255,255,255,.22);--fd-sh:rgba(0,0,0,.55)}
 :root{--fd1:rgba(255,255,255,.94);--fd2:rgba(255,255,255,.74);--fd-rim:#fff;--fd-sh:rgba(50,70,120,.17)}
@@ -350,7 +350,7 @@ body.is-home .bar{background:color-mix(in srgb,var(--home-bg) 78%,transparent);b
 .pill{display:inline-flex;align-items:center;gap:.5rem;height:2.3125rem;border-radius:999px;padding:0 1rem;font-family:var(--f-mono);font-size:.875rem;letter-spacing:.065em;color:var(--h-ink2);background:var(--card);font-weight:400}
 .pill i{width:.5rem;height:.5rem;border-radius:50%;background:var(--blue)}
 .h-hero{text-align:center;padding:10rem 0 0}
-.h-hero h1{font-family:var(--f-disp);font-weight:700;font-size:clamp(3.375rem,7.1vw,8.5rem);line-height:1;letter-spacing:-.05em;margin:2.125rem 0 2.46875rem}
+.h-hero h1{font-family:var(--f-disp);font-weight:600;font-size:clamp(3.375rem,7.1vw,8.5rem);line-height:1;letter-spacing:-.05em;margin:2.125rem 0 2.46875rem}
 .h-claim{position:relative;display:inline-block;font-family:var(--f-body);font-size:clamp(1.5rem,2.5vw,3rem);line-height:1.58;font-weight:700;letter-spacing:-.016em}
 .grad{font-weight:700;color:#12BBDD;background-image:linear-gradient(90deg,#0EB5F9,#2DDC30);background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .h-sub{margin:2.3125rem auto 0;max-width:30em;color:var(--h-ink2);font-family:var(--f-body);font-size:clamp(1rem,.964vw,1.15625rem);line-height:1.95;font-weight:400}
@@ -386,17 +386,52 @@ a.fd:hover{transform:translateY(-.5rem)}
 a.gcard:hover{transform:translateX(var(--x)) translateY(-1.375rem) rotate(var(--r));z-index:4}
 
 .h-sec{padding:0}
-.h-title{font-family:var(--f-disp);font-weight:700;font-size:clamp(2.25rem,3.75vw,4.5rem);line-height:1.08;letter-spacing:-.045em}
+.h-title{font-family:var(--f-disp);font-weight:600;font-size:clamp(2.25rem,3.75vw,4.5rem);line-height:1.08;letter-spacing:-.045em}
+/* desktop (root 12.8px): name 100px, section titles 50px; one-line intro */
+@media (min-width:1201px){.h-hero h1{font-size:7.8125rem}.h-title{font-size:3.90625rem}.h-sub{max-width:none}}
+.h-sub{word-break:keep-all}
 #files{padding-top:15.0625rem}
 #about{padding-top:11.10625rem}
-.seg{display:inline-flex;gap:.125rem;padding:.3125rem;border-radius:999px;margin-top:1.75rem;flex-wrap:wrap;background:var(--seg)}
-.seg{position:relative}
-.seg .thumb{position:absolute;top:.3125rem;left:0;height:2.5rem;border-radius:999px;background:var(--seg-on);box-shadow:0 .125rem .5rem rgba(40,60,100,.08);transition:transform .38s cubic-bezier(.2,.8,.2,1),width .38s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.seg .chip{position:relative;z-index:1;border:0;height:2.5rem;border-radius:999px;padding:0 .9375rem;font-family:var(--f-body);font-size:1rem;font-weight:400;color:var(--h-ink2);background:transparent;transition:all .2s}
+/* ===== glass segmented filter (.seg): liquid-glass tabs. Lens + label clones are built by js/main.js.
+   Sizes in rem like the rest of the site (design px / 16): height 40, chip padding 16, gap 2, track padding 5 */
+.seg{
+  --seg-pad:.3125rem;--seg-h:2.5rem;
+  position:relative;display:inline-flex;gap:.125rem;flex-wrap:nowrap;
+  padding:var(--seg-pad);margin-top:1.75rem;border-radius:999px;background:var(--seg);
+  box-shadow:none; /* flat track: no drop shadow */
+  isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;
+}
+.seg .chip{
+  position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  height:var(--seg-h);padding:0 1rem;border:0;border-radius:999px;background:transparent;cursor:pointer;
+  font:400 1rem/1 var(--f-body);letter-spacing:-.01em;color:var(--h-ink2);white-space:nowrap;transition:color .2s;
+}
+/* reserve the bold (600) width so selecting never changes the chip width */
+.seg .chip::after{content:attr(data-label);font-weight:600;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
 .seg .chip:hover{color:var(--h-ink)}
-.seg .chip[aria-pressed="true"]{color:#1D1D1F;font-weight:500}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg .chip[aria-pressed="true"]{color:#fff}}
-:root[data-theme="dark"] .seg .chip[aria-pressed="true"]{color:#fff}
+.seg .chip:focus{outline:none}
+.seg .chip:focus-visible{outline:.125rem solid var(--blue);outline-offset:.125rem}
+.seg .chip[aria-pressed="true"]{color:var(--h-ink2);background:transparent;border:0} /* the bold label is drawn by the lens clone */
+/* the pill / lens */
+.seg .thumb{
+  position:absolute;z-index:2;left:0;top:var(--seg-pad);height:var(--seg-h);
+  border-radius:999px;overflow:hidden;pointer-events:none;will-change:transform,width;background:var(--seg-on);
+  box-shadow:0 .125rem .625rem rgba(40,60,100,.10),0 0 0 .5px rgba(40,60,100,.06);
+  transition:scale .25s cubic-bezier(.25,1,.5,1);
+}
+.seg .thumb-in{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;will-change:transform}
+.seg .thumb-in span{display:grid;place-items:center;flex:none;height:var(--seg-h);font:600 1rem/1 var(--f-body);letter-spacing:-.01em;color:var(--h-ink);white-space:nowrap}
+/* no glass look: the pill stays a solid pill while it slides (js still toggles .is-glass, unstyled) */
+.seg.is-press .thumb{scale:.97} /* gentle press-in; no landing flash so the slide ends cleanly */
+@media (max-width:640px){
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg .chip{padding:0 .8125rem;font-size:.9375rem}
+  .seg .thumb-in span{font-size:.9375rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .seg .thumb,.seg .chip{transition:none}
+}
 
 .gfiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem;margin-top:4.25rem}
 .gfile{display:flex;flex-direction:column;min-height:39.1875rem;padding:1.25rem;border-radius:1.875rem;background:var(--card);box-shadow:0 1.5rem 2.5rem -1.375rem var(--fd-sh);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
@@ -404,6 +439,12 @@ a.gfile:hover{transform:translateY(-.5rem)}
 .gfile.off{opacity:.3}a.gfile.off:hover{transform:none}
 .th{height:17.75rem;border-radius:1.5rem;margin:0;background:var(--ph)}
 .gfile .tx{padding:1.0625rem .625rem 0;display:flex;flex-direction:column;flex:1}
+/* desktop (root 12.8px): card 305x440px, thumbnail 274x178px (padding 15.5px) */
+@media (min-width:1201px){
+  .gfiles{grid-template-columns:repeat(3,23.828rem);justify-content:space-between}
+  .gfile{height:34.375rem;min-height:0;padding:1.2109rem}
+  .th{height:13.906rem}
+}
 .gfile h3{font-family:var(--f-h);font-size:2rem;font-weight:700;letter-spacing:-.04em;line-height:1.2}
 .gfile .one{margin-top:.75rem;color:var(--h-ink2);font-family:var(--f-body);font-size:.9375rem;line-height:1.5rem;word-break:break-all;font-weight:400}
 .gfile .res{margin-top:1.6875rem}
@@ -434,8 +475,7 @@ a.gfile:hover{transform:translateY(-.5rem)}
 #contact h2{font-family:var(--f-disp);font-weight:700;font-size:clamp(2.125rem,2.6vw,3.125rem);line-height:1.1;letter-spacing:-.04em}
 #contact #mail{margin-top:1.75rem;font-family:var(--f-disp);font-weight:500;font-size:1.5rem;color:var(--h-ink2);letter-spacing:-.02em}
 #contact .copy{margin-top:1.1875rem;height:3rem;padding:0 1.9375rem;border:0;border-radius:999px;background:var(--card);color:var(--h-ink);font-family:var(--f-body);font-size:1.0625rem;font-weight:500;letter-spacing:-.01em}
-#contact .copy:hover{background:var(--h-ink);color:var(--home-bg)}
-.h-foot{margin-top:9.875rem;padding:0 0 3.9375rem;text-align:center;color:var(--h-ink2);font-family:var(--f-body);font-size:.875rem}
+#contact .copy:hover{background:var(--h-ink);color:var(--home-bg)}.h-foot{margin-top:9.875rem;padding:0 0 3.9375rem;text-align:center;color:var(--h-ink2);font-family:var(--f-body);font-size:.875rem}
 @media (max-width:960px){.gfiles{grid-template-columns:1fr}#files{padding-top:8.75rem}#about{padding-top:6.25rem}}
 @media (max-width:720px){
   .fan{aspect-ratio:auto;display:grid;gap:1.875rem;margin-top:4rem}

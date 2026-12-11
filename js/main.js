@@ -111,10 +111,12 @@
   var cb=document.getElementById('copy'),mail=document.getElementById('mail');
   cb.addEventListener('click',function(){
     var t=mail.textContent;
-    function done(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy email'},1600)}
+    function done(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy Email'},1600);launch()}
     function fallback(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='Selected'}
     try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
   });
+  /* a new star rises straight up from the bottom edge of the About Me sky to a random spot (drawn in the sky's canvas, so it stays inside the box) */
+  function launch(){var sky=document.getElementById('sky');if(sky&&sky.newStar)sky.newStar()}
 
   /* popcorn prototype (placeholder asset) */
   var cup=document.getElementById('cup');
@@ -188,22 +190,32 @@
     var sky=document.getElementById('sky');if(!sky)return;
     var cv=sky.querySelector('canvas'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
     var DW=1239,DH=655;
-    /* sx,sy = star center, x,y,w,h = card rect (design px) */
+    /* sx,sy = star center, x,yy = initial card position (design px; cards are re-placed on hover).
+       Layout: a tree. 'Vision' is the root at the bottom (a little right of centre) and the other stars grow upward from it (no crossing lines):
+         design: Vision - POPPIN - Service Design major, which branches to drawing and to the Beauty Industry major - beauty blog
+         collaboration: Vision - competitions with teammates - student council events; competitions also link to Service Design
+       The hobbies (art exhibitions - live band) are a separate small constellation on the left, not linked to Vision. */
     var C=[
-      {y:'2009',e:'🎨',t:'I liked drawing',sx:91.5,sy:233,x:45,yy:236,w:200,h:80},
-      {y:'Vision',e:'',t:'I keep studying data and AI to make\ndesigns that are persuasive and efficient',sx:1114,sy:420,x:817,yy:376,w:426,h:102},
-      {y:'2020',e:'✏️',t:'I ran a beauty blog',sx:243.5,sy:342,x:89,yy:359,w:237,h:80},
-      {y:'2021',e:'💄',t:'I started at Sungshin W. University,\nmajoring in Beauty Industry',sx:391,sy:378.5,x:345,yy:353,w:394,h:102},
-      {y:'2022',e:'💻',t:'I began a double major in\nService Design Engineering',sx:484,sy:186,x:323,yy:161,w:302,h:102},
-      {y:'2025',e:'🖼️',t:'I picked up a new hobby:\nvisiting art exhibitions',sx:596,sy:505,x:422,yy:476,w:292,h:102},
-      {y:'2025',e:'📱',t:'I designed and launched POPPIN,\na mobile app',sx:684,sy:130,x:503,yy:52,w:348,h:102},
-      {y:'2025',e:'🏆',t:'I entered several competitions\nwith my teammates and won awards',sx:1013,sy:187,x:887,yy:126,w:348,h:102},
-      {y:'2025',e:'🎈',t:'I planned and ran events\nwith the student council,\nworking with many different people',sx:729.5,sy:378.5+(729.5-391)*(420-378.5)/(1114-391),x:620,yy:266,w:361,h:124},
-      {y:'2026',e:'🎸',t:'I went to see a band I like live',sx:828.5,sy:561,x:786,yy:526,w:357,h:80}
+      {y:'2009',e:'🎨',t:'I liked drawing',sx:750,sy:104,x:0,yy:0},
+      {y:'Vision',e:'',t:'I keep studying data and AI to make\ndesigns that are persuasive and efficient',sx:730,sy:586,x:0,yy:0},
+      {y:'2020',e:'✏️',t:'I ran a beauty blog',sx:382,sy:146,x:0,yy:0},
+      {y:'2021',e:'💄',t:'I started at Sungshin W. University,\nmajoring in Beauty Industry',sx:540,sy:236,x:0,yy:0},
+      {y:'2022',e:'💻',t:'I began a double major in\nService Design Engineering',sx:722,sy:300,x:0,yy:0},
+      {y:'2025',e:'🖼️',t:'I picked up a new hobby:\nvisiting art exhibitions',sx:300,sy:478,x:0,yy:0},
+      {y:'2025',e:'📱',t:'I designed and launched POPPIN,\na mobile app',sx:628,sy:452,x:0,yy:0},
+      {y:'2025',e:'🏆',t:'I entered several competitions\nwith my teammates and won awards',sx:842,sy:438,x:0,yy:0},
+      {y:'2025',e:'🎈',t:'I planned and ran events\nwith the student council,\nworking with many different people',sx:1012,sy:250,x:0,yy:0},
+      {y:'2026',e:'🎸',t:'I went to see a band I like live',sx:156,sy:368,x:0,yy:0}
     ];
-    var DECO=[[313.5,114],[1147.5,102],[179.5,522],[931.5,282],[1025.5,573]];
-    /* connections by card index: 2009-2020, 2020-2021, 2021-Vision(via deco), 2021-2022, 2022-2025p, 2025p-comp, comp-Vision, 2021-art, art-band */
-    var L=[[0,2],[2,3],[3,1],[3,4],[4,6],[6,7],[7,1],[3,5],[5,9]];
+    var ROOT=1;
+    var DECO=[[90,170],[1150,140],[1120,470],[980,590],[430,600]];
+    /* lines as [parent, child] by card index. A star's first line is its branch back to Vision;
+       later lines to a star that already has a parent are extra links ([4,7] Service Design - competitions).
+       [5,9] art - band is the separate hobby constellation */
+    var L=[[1,6],[6,4],[4,0],[4,3],[3,2],[1,7],[7,8],[4,7],[5,9]];
+    var PAR={};L.forEach(function(l){if(PAR[l[1]]==null)PAR[l[1]]=l[0]});
+    /* stars on the hovered star's path back to Vision (its whole branch lights up) */
+    function path(i){var s={};while(i!=null&&i>=0){s[i]=1;i=PAR[i]}return s}
     var inner=document.createElement('div');inner.className='sky-in';sky.appendChild(inner);
     var cards=C.map(function(c,i){
       var d=document.createElement('div');d.className='sky-card';d.style.cssText='left:'+c.x+'px;top:'+c.yy+'px';d.style.order=(c.y==='Vision'?1000000:(+c.y)*100+i);
@@ -217,6 +229,7 @@
       dpr=Math.min(devicePixelRatio||1,2);
       var h2=sky.clientHeight;cv.width=W*dpr;cv.height=h2*dpr;cx.setTransform(dpr,0,0,dpr,0,0);H=h2;
       if(!bg.length)for(var i=0;i<230;i++)bg.push({x:Math.random(),y:Math.random(),r:Math.random()*1.0+.25,p:Math.random()*6.28,s:.5+Math.random()*1.7,a:.35+Math.random()*.5});
+      if(reduce)draw(0); /* no animation loop with reduced motion: redraw after every resize */
     }
     function P(x,y){return [x*sc,y*sc]}
     function spark(x,y,r,fill){var k=.16*r;cx.beginPath();cx.moveTo(x,y-r);cx.quadraticCurveTo(x+k,y-k,x+r,y);cx.quadraticCurveTo(x+k,y+k,x,y+r);cx.quadraticCurveTo(x-k,y+k,x-r,y);cx.quadraticCurveTo(x-k,y-k,x,y-r);cx.closePath();cx.fillStyle=fill;cx.fill()}
@@ -226,32 +239,163 @@
       cx.globalAlpha=1;
       if(!stack){
         cx.lineWidth=1;cx.setLineDash([4,4]);
-        L.forEach(function(l){var a=C[l[0]],b=C[l[1]],pa=P(a.sx,a.sy),pb=P(b.sx,b.sy),on=hov===l[0]||hov===l[1];
+        var lit=hov>=0?path(hov):{};
+        L.forEach(function(l){var a=C[l[0]],b=C[l[1]],pa=P(a.sx,a.sy),pb=P(b.sx,b.sy),on=hov===ROOT?l[0]===ROOT:((lit[l[0]]&&lit[l[1]])||l[0]===hov||l[1]===hov);
           cx.strokeStyle='rgba(255,255,255,'+(on?.4:.2)+')';cx.beginPath();cx.moveTo(pa[0],pa[1]);cx.lineTo(pb[0],pb[1]);cx.stroke()});
         cx.setLineDash([]);
-        var all=DECO.map(function(d){return {x:d[0],y:d[1],r:5,on:false}}).concat(C.map(function(c,i){return {x:c.sx,y:c.sy,r:6.5,on:hov===i}}));
+        var all=DECO.map(function(d){return {x:d[0],y:d[1],r:5,on:false}}).concat(C.map(function(c,i){return {x:c.sx,y:c.sy,r:i===ROOT?10:6.5,on:hov===i}}));
+        /* stars added by Contact > Copy Email: rise straight up from the bottom edge (with a fading tail), then an arrival ring + brief swell.
+           Everything is drawn in this canvas, so the motion is only visible inside the sky box. */
+        var now=performance.now(),ms=Math.max(sc,.6);
+        NEW.forEach(function(n){var a=(now-n.t0)/1000,p=P(n.x,n.y);
+          if(!reduce&&a<n.rise){
+            var k=a/n.rise,e=1-Math.pow(1-k,3),y0=DH+16,yy=y0-(y0-n.y)*e,q=P(n.x,yy),tl=(90*(1-e)+18)*ms;
+            var gr=cx.createLinearGradient(q[0],q[1],q[0],q[1]+tl);gr.addColorStop(0,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');
+            cx.strokeStyle=gr;cx.lineWidth=2*ms;cx.lineCap='round';cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(q[0],q[1]+tl);cx.stroke();
+            all.push({x:n.x,y:yy,r:5.5,on:true});return}
+          var b=reduce?9:a-n.rise;
+          if(b<1.4){var k2=b/1.4;cx.strokeStyle='rgba(255,255,255,'+(.55*(1-k2))+')';cx.lineWidth=1.2;cx.beginPath();cx.arc(p[0],p[1],(6+34*k2)*ms,0,6.283);cx.stroke()}
+          all.push({x:n.x,y:n.y,r:5.5*(b>=.6?1:1+.8*(1-b/.6)),on:b<.6})});
         all.forEach(function(s,i){var p=P(s.x,s.y),tw=reduce?1:.88+.12*Math.sin(t*2.2+i*1.9),r=s.r*(s.on?1.5:1)*tw*Math.max(sc,.6);
           cx.save();cx.shadowColor='rgba(156,163,175,'+(s.on?.95:.6)+')';cx.shadowBlur=s.on?22:12;spark(p[0],p[1],r*1.15,'#6B7280');cx.restore();
           spark(p[0],p[1],r,'#E5E7EB');spark(p[0],p[1],r*.5,'#fff')});
       }
       if(!reduce)requestAnimationFrame(draw);
     }
-    function place(i){var c=cards[i],d=C[i],w=c.offsetWidth,h=c.offsetHeight,g=18;var l=d.sx+g;if(l+w>DW-10)l=d.sx-g-w;var t=Math.max(10,Math.min(d.sy-h/2,DH-h-10));c.style.left=l+'px';c.style.top=t+'px'}
+    /* new stars from Contact > Copy Email. sky.newStar() picks a random empty spot in the upper sky and starts the rise.
+       Not shown when the sky is a card list (mobile). Up to 12 are kept; they reset on reload. */
+    var NEW=[];
+    function pick(){
+      var pts=C.map(function(c){return [c.sx,c.sy]}).concat(DECO,NEW.map(function(n){return [n.x,n.y]})),best=null,bd=-1;
+      /* random spot in the upper sky; the first one at least 70px clear of other stars wins */
+      for(var k=0;k<60;k++){var x=80+Math.random()*(DW-160),y=40+Math.random()*300,m=1e9;
+        pts.forEach(function(p){m=Math.min(m,Math.hypot(p[0]-x,p[1]-y))});if(m>=70)return [x,y];if(m>bd){bd=m;best=[x,y]}}
+      return best;
+    }
+    sky.newStar=function(){
+      if(stack||!W)return;var p=pick();
+      NEW.push({x:p[0],y:p[1],t0:performance.now(),rise:1+.7*(DH-p[1])/DH});if(NEW.length>12)NEW.shift();
+      if(reduce)draw(0);
+    };
+    /* card beside its star, on the outer side of the branch (away from Vision) when it fits; Vision's card sits beside it (it is at the bottom) */
+    function place(i){var c=cards[i],d=C[i],w=c.offsetWidth,h=c.offsetHeight,g=20,l,t;
+      if(i===ROOT){l=d.sx-g-w;if(l<10)l=d.sx+g;t=d.sy-h/2}
+      else{var out=d.sx<C[ROOT].sx?d.sx-g-w:d.sx+g,inn=d.sx<C[ROOT].sx?d.sx+g:d.sx-g-w;l=(out>=10&&out+w<=DW-10)?out:inn;t=d.sy-h/2}
+      l=Math.max(10,Math.min(l,DW-w-10));t=Math.max(10,Math.min(t,DH-h-10));c.style.left=l+'px';c.style.top=t+'px'}
     function hl(i){hov=i;if(i>=0&&!stack)place(i);cards.forEach(function(c,k){c.classList.toggle('on',k===i)});if(reduce)draw(0)}
     sky.addEventListener('mousemove',function(e){if(stack)return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/sc,y=(e.clientY-r.top)/sc;
-      var best=-1,bd=26;C.forEach(function(c,i){var d=Math.hypot(c.sx-x,c.sy-y);if(d<bd){bd=d;best=i}});if(best!==hov)hl(best)});
+      var best=-1,bd=30;C.forEach(function(c,i){var d=Math.hypot(c.sx-x,c.sy-y);if(d<bd){bd=d;best=i}});if(best!==hov)hl(best)});
     sky.addEventListener('mouseleave',function(){hl(-1)});
     sky.addEventListener('click',function(e){if(stack)return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/sc,y=(e.clientY-r.top)/sc,best=-1,bd=30;C.forEach(function(c,i){var d=Math.hypot(c.sx-x,c.sy-y);if(d<bd){bd=d;best=i}});hl(best===hov?-1:best)});
     window.addEventListener('resize',size);window.addEventListener('hashchange',function(){setTimeout(size,60)});window.addEventListener('load',function(){setTimeout(size,200)});if(window.ResizeObserver&&sky.parentElement)new ResizeObserver(function(){if(sky.parentElement.clientWidth&&Math.abs(sky.parentElement.clientWidth-W)>1)size()}).observe(sky.parentElement);
     size();requestAnimationFrame(draw);
   })();
-  /* sliding filter + claim gradient */
+  /* glass segmented filter (.seg): liquid-glass lens that follows the chips' aria-pressed.
+     The filter click handler above is untouched; this only moves the lens.
+     Press & hold = lens opens toward the pressed chip; drag = lens follows; release = selects the chip under the lens. */
   (function(){
-    var seg=document.querySelector('.seg');if(!seg)return;var th=seg.querySelector('.thumb');
-    function mv(){var c=seg.querySelector('.chip[aria-pressed="true"]');if(!c||!c.offsetWidth)return;th.style.width=c.offsetWidth+'px';th.style.transform='translateX('+c.offsetLeft+'px)'}
-    seg.addEventListener('click',function(){setTimeout(mv,0)});
-    window.addEventListener('resize',mv);window.addEventListener('hashchange',function(){setTimeout(mv,50)});
-    mv();window.addEventListener('load',mv);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mv);
+    var seg=document.querySelector('.seg');if(!seg)return;
+    var chips=[].slice.call(seg.querySelectorAll('.chip'));if(!chips.length)return;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* lens: .thumb > .thumb-in > one bold label clone per chip, clipped by the lens shape */
+    var old=seg.querySelector('.thumb');if(old)old.remove();
+    var thumb=document.createElement('span');thumb.className='thumb';thumb.setAttribute('aria-hidden','true');
+    var inner=document.createElement('span');inner.className='thumb-in';thumb.appendChild(inner);
+    chips.forEach(function(c){c.dataset.label=c.textContent.trim();var s=document.createElement('span');s.textContent=c.dataset.label;inner.appendChild(s);});
+    seg.insertBefore(thumb,seg.firstChild);
+
+    var cur={x:0,w:0},anims=[],pressing=false,preview=null,down=null,suppressUntil=0;
+    function active(){return chips.filter(function(c){return c.getAttribute('aria-pressed')==='true'})[0]||chips[0]}
+    function rect(c){return {x:c.offsetLeft,w:c.offsetWidth}}
+    function layout(){
+      var cs=getComputedStyle(seg);
+      inner.style.paddingLeft=cs.paddingLeft;inner.style.gap=cs.columnGap==='normal'?'0px':cs.columnGap;
+      chips.forEach(function(c,i){inner.children[i].style.width=c.offsetWidth+'px'});
+    }
+    function set(x,w){thumb.style.width=w+'px';thumb.style.transform='translateX('+x+'px)';inner.style.transform='translateX('+(-x)+'px)';cur={x:x,w:w}}
+    function visual(){ /* where the lens is right now (safe mid-flight) */
+      if(!anims.length)return cur;
+      var cs=getComputedStyle(thumb),m=new DOMMatrix(cs.transform);
+      return {x:m.m41,w:parseFloat(cs.width)};
+    }
+    /* mobile: keep the chip under the lens inside the scrollable track */
+    function reveal(c){
+      if(seg.scrollWidth<=seg.clientWidth)return;
+      var l=c.offsetLeft-8,r=c.offsetLeft+c.offsetWidth+8;
+      if(l<seg.scrollLeft)seg.scrollLeft=l;else if(r>seg.scrollLeft+seg.clientWidth)seg.scrollLeft=r-seg.clientWidth;
+    }
+    function moveTo(t,instant){
+      /* already gliding to this chip (e.g. press started the slide, then the click confirms it): let it finish, don't restart */
+      if(!instant&&anims.length&&Math.abs(cur.x-t.x)<.5&&Math.abs(cur.w-t.w)<.5)return;
+      var from=visual();
+      anims.forEach(function(a){a.cancel()});anims=[];
+      if(instant||reduce.matches||!from.w||!t.w||(Math.abs(from.x-t.x)<.5&&Math.abs(from.w-t.w)<.5)){set(t.x,t.w);if(!pressing)thumb.classList.remove('is-glass');return}
+      /* one continuous slide: position and width glide together on a soft ease-out. Longer trips take a little longer. */
+      var dist=Math.abs(t.x-from.x),dur=Math.round(Math.max(320,Math.min(480,280+dist*.7)));
+      var ease='cubic-bezier(.25,1,.5,1)';
+      var a1=thumb.animate([{transform:'translateX('+from.x+'px)',width:from.w+'px'},{transform:'translateX('+t.x+'px)',width:t.w+'px'}],{duration:dur,easing:ease});
+      var a2=inner.animate([{transform:'translateX('+(-from.x)+'px)'},{transform:'translateX('+(-t.x)+'px)'}],{duration:dur,easing:ease});
+      anims=[a1,a2];set(t.x,t.w);thumb.classList.add('is-glass');
+      a1.finished.then(function(){
+        if(anims[0]!==a1)return;
+        anims=[];if(!pressing)thumb.classList.remove('is-glass');
+      }).catch(function(){});
+    }
+    function sync(instant){var a=active();if(!a.offsetWidth)return;moveTo(rect(a),instant);reveal(a)}
+    function relayout(){layout();if(!pressing)sync(true)}
+
+    /* selection changed by anyone (filter click, keyboard, drag) -> animate */
+    new MutationObserver(function(){if(!pressing)sync(false)}).observe(seg,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+    if(window.ResizeObserver)new ResizeObserver(relayout).observe(seg);
+    window.addEventListener('resize',relayout);window.addEventListener('load',relayout);
+    window.addEventListener('hashchange',function(){setTimeout(relayout,50)});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+    relayout();
+
+    /* press & hold / drag */
+    function chipAt(x){
+      var best=null,bd=1e9;
+      chips.forEach(function(c){var r=c.getBoundingClientRect(),d=x<r.left?r.left-x:x>r.right?x-r.right:0,m=Math.abs(x-(r.left+r.right)/2);
+        if(d<bd||(d===bd&&m<best.m)){bd=d;best={c:c,m:m}}});
+      return best&&best.c;
+    }
+    function show(c){if(preview===c)return;preview=c;moveTo(rect(c),false);reveal(c)}
+    seg.addEventListener('pointerdown',function(e){
+      if(e.button!==0&&e.pointerType==='mouse')return;
+      var c=e.target.closest&&e.target.closest('.chip');if(!c)return;
+      down={x:e.clientX,id:e.pointerId};
+      pressing=true;seg.classList.add('is-press');thumb.classList.add('is-glass');preview=active();
+      if(c!==active())show(c);
+      window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',cancel);
+    });
+    function move(e){if(!down||e.pointerId!==down.id)return;var c=chipAt(e.clientX);if(c)show(c)}
+    function finish(){
+      window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel);
+      pressing=false;seg.classList.remove('is-press');down=null;
+    }
+    function up(e){
+      if(!down||e.pointerId!==down.id)return;
+      var target=preview||active();finish();
+      suppressUntil=Date.now()+120; /* swallow the native click that follows pointerup; selection goes through target.click() below */
+      if(target!==active())target.click();else sync(false);
+      preview=null;
+      if(!anims.length)thumb.classList.remove('is-glass');
+    }
+    function cancel(){finish();preview=null;suppressUntil=Date.now()+120;sync(false)}
+    seg.addEventListener('click',function(e){if(Date.now()<suppressUntil&&e.detail>0){e.stopImmediatePropagation();e.preventDefault()}},true);
+
+    /* keyboard: arrows / Home / End move the selection */
+    seg.addEventListener('keydown',function(e){
+      var i=chips.indexOf(active()),n;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%chips.length;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+chips.length)%chips.length;
+      else if(e.key==='Home')n=0;else if(e.key==='End')n=chips.length-1;else return;
+      e.preventDefault();chips[n].click();chips[n].focus();
+    });
+  })();
+  /* claim gradient */
+  (function(){
     var cl=document.querySelector('.h-claim'),g=cl&&cl.querySelector('.grad');
     function gr(){if(!g||!cl.offsetWidth)return;g.style.backgroundSize=cl.offsetWidth+'px 100%';g.style.backgroundPosition=(-(g.offsetLeft))+'px 0'}
     gr();window.addEventListener('resize',gr);window.addEventListener('load',gr);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gr);
