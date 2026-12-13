@@ -1,9 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tving.css"><link rel="preload" href="css/poppin.css" as="style"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="css/style.css"><link rel="preload" href="css/tving.css" as="style"><link rel="preload" href="css/poppin.css" as="style"></head><body>
 <title>Nahyeon Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 
 <header class="bar">
   <div class="bar-in">
@@ -33,7 +34,7 @@
     </div>
     <div class="fan" aria-label="프로젝트 파일">
       <a class="fd gcard c2" href="#poppin" data-tab="File 01" style="--c:#0EB5F9"><b>POPPIN</b><span class="sub">팝업스토어 큐레이션 앱</span></a>
-      <a class="fd gcard c1" href="https://claude.ai/artifact/WYrCinGYavFJ1vgAxDRDhK" target="_blank" rel="noopener" data-tab="File 02" style="--c:#FD234E"><b>TVING</b><span class="sub">공개예정탭 리디자인</span></a>
+      <a class="fd gcard c1" href="#tving" data-tab="File 02" style="--c:#FD234E"><b>TVING</b><span class="sub">공개예정탭 리디자인</span></a>
       <a class="fd gcard c3" href="#willchair" data-tab="File 03" style="--c:#F4947B"><b>Willchair</b><span class="sub">배리어프리 정보 서비스</span></a>
     </div>
   </section>
@@ -57,7 +58,7 @@
           <span class="go">파일 열기 <b>→</b></span>
         </div>
       </a>
-      <a class="gfile" href="https://claude.ai/artifact/WYrCinGYavFJ1vgAxDRDhK" target="_blank" rel="noopener" data-k="ui research ut motion">
+      <a class="gfile" href="#tving" data-k="ui research ut motion">
         <figure class="th" role="img" aria-label="썸네일 자리 · 02_tving/thumbnail.png"></figure>
         <div class="tx">
           <h3>TVING 공개예정탭</h3>
@@ -233,186 +234,151 @@
 
 <footer class="nav" id="contact">
   <a class="fn" href="#willchair"><span class="mono">← Prev · File 03</span><b>윌체어</b></a>
-  <a class="fn r" href="https://claude.ai/artifact/WYrCinGYavFJ1vgAxDRDhK" target="_blank" rel="noopener"><span class="mono">Next · File 02 →</span><b>TVING 공개예정탭</b></a>
+  <a class="fn r" href="#tving"><span class="mono">Next · File 02 →</span><b>TVING 공개예정탭</b></a>
 </footer>
 
 
 </div></template>
 
 <!-- ================= TVING ================= -->
-<article id="tving" class="case" hidden style="--file:#FD234E" data-name="TVING" data-num="02">
-  <div class="tv-bn">
-    <div class="tv-bn-in">
+<article id="tving" class="case" hidden style="--file:#FD234E" data-name="TVING" data-num="02"><div id="tvHost"></div></article>
+<template id="tvTpl"><link rel="stylesheet" href="css/tving.css">
+<div class="tv" id="tvRoot">
+<div class="hero">
+  <img class="burst" src="img/tv-burst.webp" alt="">
+  <div class="hero-in">
+    <div>
+      <h1>공개될 콘텐츠의 기대감을<br>표현하고 공유하는 공간</h1>
+      <div class="soon">TVING SOON</div>
+      <div class="tagline"><span># 기다리는 시간을 <b>기대를 표현하는 시간</b>으로</span><span># <b>팝콘 채우기</b> 참여형 모듈 기획 · 모션 디자인</span></div>
+      <p class="disc">본 프로젝트는 티빙과 무관한 비공식 리디자인입니다.</p>
+    </div>
+    <div class="hero-img"><img src="img/tv-ipad_mockup_fireworks.webp" alt="태블릿 목업 속 파친코 상세 페이지의 팝콘 준비 완료 화면"></div>
+  </div>
+</div>
+
+
+<main class="wrap">
+
+<section class="reveal" id="plan">
+  <div class="sh">
+    <span class="pill">Plan</span>
+    <h2>예고편만 보고 떠나는 탭을<br>참여하는 공간으로 기획했습니다</h2>
+    <p>기존 공개예정탭은 공개될 콘텐츠의 관심을 표현하거나 더 깊이 탐색할 방법이 없었습니다. 예고편만 보고 끝나던 흐름에서 <span class="hlr">기대감을 공유하고, 더 깊이 탐색하며, 공개 알림을 신청할 수 있도록</span> 흐름을 확장했습니다.</p>
+  </div>
+  <div class="ptop"><div id="barCard"><div class="k">Usability Test</div><h3>공개예정탭 체류시간은<br>넷플릭스의 1/3</h3><div class="bars"><div class="bar hi"><div class="l"><span>티빙 공개예정탭</span><span>47초</span></div><div class="t"><i style="width:30.9%"></i></div></div><div class="bar"><div class="l"><span>넷플릭스 New&amp;Hot</span><span>152초</span></div><div class="t"><i style="width:100%"></i></div></div></div><p style="font-size:13px;margin-top:16px;color:var(--ink3)">Task · 보고 싶은 콘텐츠 고르기</p></div><div class="ia"><div class="k">IA 비교</div><h3>타 OTT는 상세 단계마다 관심을 표현하는 요소가 있습니다</h3><div class="g"><b>TVING</b><div class="rows"><div class="r"><span>공개 예정</span><span>영상</span><span>제목</span><span>공개일</span><span>시놉시스</span><span>등장인물</span></div></div></div><div class="g"><b>NETFLIX</b><div class="rows"><div class="r"><span>공개 예정</span><span>모두의 인기 콘텐츠</span><span>TOP 10 시리즈</span><span>TOP 10 영화</span></div><div class="r i1"><span>영상</span><span>제목</span><span>공개일</span><span>시놉시스</span><span>알림 받기</span></div><div class="r i2"><span>영상</span><span>제목</span><span>공개일</span><span>알림 받기</span><span>장르</span><span>공유</span><span>예고편 및 다른 영상</span><span>비슷한 콘텐츠</span></div></div></div></div></div>
+  <div class="flow">
+    <div class="card"><div class="k">Problem</div><h3>예고편만 보고 가는 일회성 방문</h3><p>탐색과 인터랙션 요소가 없어 단발성 조회로 끝나고, 콘텐츠에 대한 흥미로 이어지지 않았습니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="card"><div class="k">Goal</div><h3>참여를 이끌고 체류시간 늘리기</h3><p>관심을 표현할 CTA를 만들고, 기다리는 동안 볼 콘텐츠로 교차 탐색이 이어지게 합니다.</p></div>
+    <div class="arrow">→</div>
+    <div class="card on"><div class="k">Solution</div><h3>팝콘 채우고 알림 받기</h3><p>팝콘을 준비해 사용자 간 기대감을 공유하고, 공개일을 기다리는 동안 비슷한 장르 콘텐츠를 확인할 수 있도록 설계했습니다.</p></div>
+  </div>
+</section>
+
+<section class="reveal" id="why">
+  <div class="sh">
+    <span class="pill">Why</span>
+    <h2>왜 ‘팝콘’이었나</h2>
+    <p>아이트래커 기반 사용성 평가와 KANO 설문 결과,<br>사람들은 <span class="hl">기대감을 표현하고 공유하고 싶어</span> 했습니다.</p>
+  </div>
+  <div class="grid3 g2">
+    <div class="card"><div class="k">Insight 01</div><h3>관심을 이어갈 요소가 부족했습니다</h3><div class="quote">“시놉시스를 보고 재밌어 보여서 텍스트를 눌렀는데 아무것도 안 뜨길래 오류인가 했어요.”</div></div>
+    <div class="card"><div class="k">Insight 02</div><h3>타인의 반응이 선택에 영향을 줬습니다</h3><div class="quote">“다른 사람들은 이 드라마를 어떻게 생각하나 궁금하기도 해요.”</div></div>
+    <div class="card kano"><div><div class="k">KANO</div><h3>해시태그 설명·장르별 구분·공개 알림·기대평이 매력 요소로 나타났습니다</h3><p>OTT 서비스를 벤치마킹해 공통으로 제공하는 기능을 모아 KANO 설문을 진행했습니다.</p><div class="kflow"><span>OTT 벤치마킹</span><i>→</i><span>공통 기능 도출</span><i>→</i><span>KANO 설문</span><i>→</i><span class="on">매력 요소 도출</span></div></div><div class="kchart"><img src="img/tv-kano.svg" alt="KANO 분석 결과: 만족 계수와 불만족 계수 분포" style="width:100%;height:auto;display:block"></div></div>
+  </div>
+
+  <div class="why" style="margin-top:20px">
+    <div class="big">
+      <div class="k" style="margin:0;color:rgba(255,255,255,.6)">Design reasoning</div>
       <div>
-        <div class="mono">File 02 · TVING 공개예정탭</div>
-        <h1>예고편만 보고 떠나는 탭을<br>기대하는 공간으로</h1>
-        <p class="lead">티빙 공개예정탭의 콘텐츠 탐색 경험을 개선해 교차 탐색과 참여를 만들었습니다.</p>
-        <div class="tags"><span class="tag">UX 리서치</span><span class="tag">사용성 테스트</span></div>
+        <h3>보이지 않는 기대감을 시각화하기 위해 팝콘 요소를 사용했습니다.</h3>
+        <p>영화를 보기 전 팝콘을 준비하는 것처럼,<br>통에 팝콘을 채우면서 기대감을 높이고,<br>가장 높은 순간, 공개 알림을 신청할 수 있도록 연결했습니다.</p>
       </div>
-      <figure class="ph night r169"><div class="in"><span class="code">02_tving/cover.png</span><span class="d">커버 · 태블릿 목업 3장 + 팝콘 (p.13)</span></div></figure>
+    </div>
+    <div class="stack">
+      <div class="card sx"><div class="k">Structure</div><h3>팝콘 준비하기 구조</h3><div class="sx-f"><div class="sx-n"><b>01 팝콘 채우기</b><div class="r"><span>0/3</span><i>→</i><span>1/3</span><i>→</i><span>2/3</span></div><small>탭할 때마다 한 칸씩 차오름</small></div><div class="sx-n"><b>02 준비 완료</b><div class="r"><span>3/3 가득 참</span><i>→</i><span class="on">가장 먼저 알림 받기</span></div><small>기대감이 가장 높은 순간에 CTA 전환</small></div><div class="sx-n"><b>03 알림 받기</b></div><div class="sx-n"><b>04 완료</b><div class="r"><span>참여자 수 반영</span><i>→</i><span class="on">알림 받기 완료</span></div></div></div></div>
     </div>
   </div>
-  <div class="tv-meta">
-    <div class="card"><div class="bar"></div><div class="mono">DATE</div><div class="v">2024.09–2024.12 (3개월)</div></div>
-    <div class="card"><div class="bar"></div><div class="mono">TYPE</div><div class="v">리디자인 · 팀 프로젝트 (4명)</div></div>
-    <div class="card"><div class="bar"></div><div class="mono">ROLE</div><div class="v">UT 설계 및 진행 · 결과 분석 · 전략 도출 · UI 디자인</div></div>
-    <div class="card"><div class="bar"></div><div class="mono">RESULT</div><div class="v">리디자인 버전 평균 체류시간 79% 증가 (38초 → 68초)</div></div>
+</section>
+
+<section class="reveal" id="motion">
+  <div class="sh">
+    <span class="pill">Motion Design</span>
   </div>
-  <p class="tv-disc">본 프로젝트는 티빙과 무관한 비공식 리디자인입니다.</p>
 
-  <div class="layout">
-    <nav class="toc" aria-label="섹션 목차"><div class="t">Index</div></nav>
-    <div class="body">
+  <div class="stage">
+    <div class="hd"><b>Popcorn interaction · 직접 눌러보세요</b><span id="stLabel">단계 1 / 5 · 시작</span></div>
+    <div class="pc" id="pc"><div class="pc-box" id="pcbox"><div class="pc-tk" id="tk">
+      <div class="pc-bg">
+        <video class="pc-cv" id="v1" src="img/tv-s1.mp4" muted playsinline preload="auto"></video>
+        <video class="pc-cv" id="v2" src="img/tv-s2.mp4" muted playsinline preload="auto"></video>
+        <video class="pc-cv" id="v3" src="img/tv-s3.mp4" muted playsinline preload="auto"></video>
+        <img class="pc-fin" src="img/tv-fin.png" alt="">
+        <canvas class="pc-burst" id="burst" width="760" height="348"></canvas>
+        <img class="pc-cup" id="cup0" src="img/tv-cup0.png" alt="" draggable="false">
+        <div class="pc-rim"></div>
+      </div>
+      <div class="pc-st pc-fx" id="st">팝콘 준비 중</div>
+      <div class="pc-hd pc-fx" id="hd">파친코 공개 2일 전,<br>4,230명이 팝콘을 준비했어요.</div>
+      <div class="pc-sub pc-fx" id="sub">콘텐츠 공개 전 팝콘을 미리 준비하세요🍿</div>
+      <button class="pc-btn pc-fx" id="btn" type="button">통에 팝콘 채우기 (0/3)</button>
+    </div></div></div>
+    <div class="ctl"><span id="hint">‘통에 팝콘 채우기’ 버튼을 눌러보세요</span><button id="reset" type="button">다시 해보기</button></div>
+  </div>
 
-      <section class="sec" data-label="Background">
-        <div class="eyebrow">01 · Background</div>
-        <h2>기다리는 동안 즐길 거리가 없었습니다</h2>
-        <p class="lede" style="margin-top:1.125rem">공개예정탭은 관심을 이끌어내는 공간이지만, 공개를 기다리며 탐색할 경험이 부족했습니다.</p>
-        <div class="two" style="margin-top:2rem;gap:2.5rem;align-items:start">
-          <figure><div class="ph night r43"><div class="in"><span class="code">02_tving/screens/14_as-is.png</span><span class="d">티빙 공개예정탭 (AS IS) 태블릿 화면</span></div></div><figcaption class="cap">티빙 공개예정탭</figcaption></figure>
-          <div>
-            <div class="mono muted" style="margin-bottom:.625rem">Key points</div>
-            <ol class="rows"><li><span class="k">01</span><b>공개 예정 콘텐츠의 자세한 정보 부족</b></li><li><span class="k">02</span><b>알림 신청·상세 확인·저장 등 관심을 표현할 CTA 부족</b></li><li><span class="k">03</span><b>별도 탭이지만 탐색하고 즐길 수 있는 UX 부족</b></li></ol>
-            <div class="mono muted" style="margin:1.75rem 0 .625rem">IA 비교</div>
-            <div class="cmp">
-              <b>TVING</b><div class="chips"><span>공개 예정</span><span>영상</span><span>제목</span><span>공개일</span><span>시놉시스</span><span>등장인물</span></div>
-              <b>NETFLIX</b><div style="display:grid;gap:.5rem">
-                <div class="chips"><span>공개 예정</span><span>모두의 인기 콘텐츠</span><span>TOP 10 시리즈</span><span>TOP 10 영화</span></div>
-                <div class="chips"><span>영상</span><span>제목</span><span>공개일</span><span>시놉시스</span><span>알림 받기</span></div>
-                <div class="chips"><span>영상</span><span>제목</span><span>공개일</span><span>알림 받기</span><span>장르</span><span>공유</span><span>예고편 및 다른 영상</span><span>비슷한 콘텐츠</span></div>
-              </div>
-            </div>
-            <p class="note" style="margin-top:.625rem">타 OTT는 상세 단계마다 관심을 표현할 요소가 있습니다.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Key finding">
-        <div class="eyebrow">02 · Key finding</div>
-        <h2>공개예정탭 체류시간은 넷플릭스보다 3.2배 짧았습니다</h2>
-        <div class="two" style="gap:3rem;align-items:start">
-          <div class="card">
-            <div class="note">공개예정탭 평균 체류시간</div>
-            <div class="big3" style="margin:.375rem 0 1.75rem">3.2배<small>낮음</small></div>
-            <div class="hbars">
-              <div class="hb hi"><div class="l"><span>티빙 공개예정탭</span><span>47초</span></div><div class="tr"><i style="width:30.9%"></i></div></div>
-              <div class="hb"><div class="l"><span>넷플릭스 New&amp;Hot</span><span>152초</span></div><div class="tr"><i style="width:100%"></i></div></div>
-            </div>
-            <p class="note" style="margin-top:1.25rem">Task · 넷플릭스와 티빙 공개예정탭에서 보고 싶은 콘텐츠 고르기</p>
-          </div>
-          <div>
-            <div class="mono muted">Core insight 01</div><p style="font-size:clamp(1.1875rem,2vw,1.5625rem);font-weight:800;letter-spacing:-.03em;margin:.375rem 0 1.5rem">콘텐츠에 대한 관심을 이어갈 탐색 요소 부족</p>
-            <div class="mono muted">Core insight 02</div><p style="font-size:clamp(1.1875rem,2vw,1.5625rem);font-weight:800;letter-spacing:-.03em;margin:.375rem 0 1.5rem">콘텐츠를 더 깊이 알 수 있는 정보 필요</p>
-            <div class="qgrid">
-              <div class="q"><b>관심이 생겨도 이어서 볼 정보가 없어 탐색 중단</b>“시놉시스를 보고 재밌어 보여서 텍스트를 눌렀는데 아무것도 안 뜨길래 오류인가 했어요.”</div>
-              <div class="q"><b>판단 단서가 부족해 관심으로 이어지지 못함</b>“보고 싶은 콘텐츠를 못 고르겠어요. 정보가 별로 없어서 흥미가 안 가요.”</div>
-              <div class="q"><b>장르나 취향이 보이면 흥미로 이어짐</b>“제가 추리물을 좋아하는데 이것도 추리물 같아서 흥미가 갔어요.”</div>
-              <div class="q"><b>타인의 반응이 선택에 영향</b>“다른 사람들은 이 드라마를 어떻게 생각하나 궁금하기도 해요.”</div>
-            </div>
-            <p class="note" style="margin-top:.875rem">아이트래킹 사용성 평가 + 사후 설문·인터뷰 · 20대 여성 11명 · 2024.09</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Strategy">
-        <div class="eyebrow">03 · Strategy</div>
-        <h2>KANO 모델로 기능 우선순위를 정했습니다</h2>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0"><span class="tag">#해시태그 설명</span><span class="tag">#장르별 구분</span><span class="tag">#공개 알림</span><span class="tag">#기대평</span></div>
-        <figure class="ph night r43" style="max-width:40rem"><div class="in"><span class="code">02_tving/diagrams/16_kano.svg</span><span class="d">KANO 매트릭스 (만족 계수 × 불만족 계수, 우측 상단 ‘매력’ 영역 강조)</span></div></figure>
-        <p class="note" style="margin-top:.625rem">KANO 설문 · 사용성 평가에 참여한 20대 여성 11명 · 2024.09</p>
-        <div class="two" style="margin-top:2.25rem">
-          <div class="card"><div class="eyebrow">Define problem</div><h3>예고편만 보고 가는 일회성 방문 구조</h3><p>탐색·인터랙션 요소가 없어 단발성 조회로 끝나고, 다른 콘텐츠로 이어지는 경로가 없어 서비스 밖으로 이탈</p></div>
-          <div class="card dark"><div class="eyebrow">Design solution</div><h3>참여를 이끌고, 교차 탐색으로 체류시간 늘리기</h3><p>‘팝콘 준비하기’로 기대를 표현하고, 댓글로 소통하고, 기다리는 동안 볼 콘텐츠로 이어지는 플로우 설계</p></div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Solution 01">
-        <div class="eyebrow">04 · Solution 01</div>
-        <h2>관심있는 장르의 콘텐츠를 더 깊이 탐색할 수 있도록</h2>
-        <div class="night-panel">
-          <div class="two" style="gap:2.5rem;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)">
-            <div><div class="mono" style="color:var(--night-ink2);margin-bottom:.75rem">As is</div>
-              <figure class="ph night r43"><div class="in"><span class="code">02_tving/screens/17_as-is.png</span><span class="d">기존 공개예정탭</span></div></figure>
-              <p class="cap" style="margin-top:.875rem">콘텐츠를 자세히 탐색하거나 관심을 표현할 인터랙션이 부족해, 기대감으로 이어지기 어려웠습니다.</p></div>
-            <div><div class="mono" style="color:var(--night-ink2);margin-bottom:.75rem">To be</div>
-              <p style="margin-bottom:1.125rem;color:var(--night-ink)">장르를 기준으로 탐색하는 특성을 반영해 카테고리로 콘텐츠를 찾고, 관심이 생긴 콘텐츠는 상세 페이지로 이동해 더 자세히 탐색합니다.</p>
-              <figure class="ph night r169"><div class="in"><span class="code">02_tving/screens/17_to-be.png</span><span class="d">리디자인 · 카테고리 + 상세 (파친코, “TVING SOON”)</span></div></figure></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Solution 02">
-        <div class="eyebrow">05 · Solution 02</div>
-        <h2>기대감을 공유하며, 참여와 탐색이 이어지도록</h2>
-        <div class="night-panel">
-          <div class="proto">
-            <div>
-              <div class="mono" style="color:var(--night-ink2)">Popcorn interaction · 직접 눌러보세요</div>
-              <p style="margin:.75rem 0 0;font-size:1.0625rem;line-height:1.6">버튼을 클릭할수록 팝콘통이 차오르는 애니메이션으로 계속 누르고 싶게 만들었습니다.</p>
-              <p class="note" style="margin-top:1rem">※ 코드로 만든 임시 에셋입니다. 실제 4단계 팝콘통 SVG로 교체합니다.</p>
-            </div>
-            <div class="stage" id="stage">
-              <div class="note" style="color:#c9bdd3;margin-bottom:.75rem;font-size:.8125rem">‘파친코’가 기대되는 만큼 팝콘을 채워주세요!</div>
-              <div class="ticket">
-                <div>
-                  <span class="badge" id="badge">팝콘 준비 중</span>
-                  <h4 id="tt">팝콘을 채워<br>기대감을 표현해보세요</h4>
-                  <p id="tp">팝콘을 3번 채우면 팝콘이 준비돼요.</p>
-                  <button class="cta" id="cta" type="button">팝콘 채우기</button>
-                  <div class="dots" id="dots"><i></i><i></i><i></i></div>
-                </div>
-                <svg class="cup" viewBox="0 0 200 270" aria-label="팝콘통" role="img" id="cup"></svg>
-              </div>
-              <button class="again" id="again" type="button" hidden>다시 해보기</button>
-            </div>
-          </div>
-        </div>
-        <ol class="rows" style="margin-top:2.25rem">
-          <li><span class="k">01</span><div><b>기대감을 표현하고 시청으로 이어지도록</b><span>시청 전 팝콘을 준비하며 기대감을 표현하고, 다른 이용자의 참여도를 확인합니다. 참여 후 알림 설정으로 시청을 유도합니다.</span></div></li>
-          <li><span class="k">02</span><div><b>댓글을 남겨 기대감 공유</b></div></li>
-          <li><span class="k">03</span><div><b>이탈이 아닌 새로운 탐색으로</b><span>비슷한 장르의 콘텐츠를 추천해 새로운 탐색이나 시청으로 이어지도록 했습니다.</span></div></li>
-        </ol>
-        <figure class="ph night r169" style="margin-top:1.75rem"><div class="in"><span class="code">02_tving/screens/18_detail-full.png</span><span class="d">상세 페이지 전체 (출연진 → 팝콘 카드 → 댓글 → 비슷한 콘텐츠)</span></div></figure>
-      </section>
-
-      <section class="sec" data-label="Validation">
-        <div class="eyebrow">06 · Validation</div>
-        <h2>공개예정탭의 콘텐츠 탐색이 교차 탐색과 참여로 이어졌습니다.</h2>
-        <div class="two" style="gap:3rem;align-items:start;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)">
-          <div class="stats" style="grid-template-columns:1fr;gap:0">
-            <div class="stat" style="padding:1.25rem 0;border-bottom:.0625rem solid var(--line);display:grid;grid-template-columns:9.375rem 1fr;gap:1.25rem;align-items:center"><div class="n">44%</div><div><b style="color:var(--red)">깊은 탐색 행동 유도</b><p style="margin-top:.375rem;font-size:.90625rem;color:var(--ink2)">18명 중 8명이 ‘비슷한 콘텐츠’를 눌러 탐색했고, 8명 중 3명이 ‘좋아요’ 버튼을 눌렀습니다.</p></div></div>
-            <div class="stat" style="padding:1.25rem 0;border-bottom:.0625rem solid var(--line);display:grid;grid-template-columns:9.375rem 1fr;gap:1.25rem;align-items:center"><div class="n">78%</div><div><b style="color:var(--red)">콘텐츠에 대한 기대 표현</b><p style="margin-top:.375rem;font-size:.90625rem;color:var(--ink2)">18명 전원이 ‘팝콘 채우기’에 참여했고, 14명은 알림을 신청했습니다.</p></div></div>
-            <div class="stat" style="padding:1.25rem 0;border-bottom:.0625rem solid var(--line);display:grid;grid-template-columns:9.375rem 1fr;gap:1.25rem;align-items:center"><div class="n">+79%</div><div><b style="color:var(--red)">체류시간 증가</b><p style="margin-top:.375rem;font-size:.90625rem;color:var(--ink2)">기존 버전 대비 리디자인 버전의 평균 체류시간이 38초에서 68초로 늘었습니다.</p></div></div>
-          </div>
-          <div class="card" style="padding:1.375rem">
-            <div class="mono muted" style="margin-bottom:.625rem">AttrakDiff portfolio matrix</div>
-            <svg class="diag" viewBox="0 0 430 390" role="img" aria-label="AttrakDiff 매트릭스: 기존 버전 실용성 4.5 감성 3.9, 리디자인 버전 실용성 5.6 감성 4.8">
-              <defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#FD234E" stroke-width="1.4"/></marker></defs>
-              <g>
-                <rect x="50" y="20" width="350" height="310" fill="none" class="ax"/>
-                <path class="gr" d="M108.3 20V330M166.7 20V330M225 20V330M283.3 20V330M341.7 20V330M50 71.7H400M50 123.3H400M50 175H400M50 226.7H400M50 278.3H400"/>
-                <path class="ax" d="M225 20V330M50 175H400"/>
-                <text class="s" x="58" y="38">자기지향</text><text class="s" x="342" y="38">이상적</text>
-                <text class="s" x="58" y="322">불필요</text><text class="s" x="338" y="322">과업지향</text>
-                <g class="s" text-anchor="middle"><text x="50" y="348">1</text><text x="108.3" y="348">2</text><text x="166.7" y="348">3</text><text x="225" y="348">4</text><text x="283.3" y="348">5</text><text x="341.7" y="348">6</text><text x="400" y="348">7</text></g>
-                <g class="s" text-anchor="end"><text x="40" y="334">1</text><text x="40" y="282">2</text><text x="40" y="231">3</text><text x="40" y="179">4</text><text x="40" y="127">5</text><text x="40" y="76">6</text><text x="40" y="24">7</text></g>
-                <text x="225" y="372" text-anchor="middle" style="font-size:.75rem;font-weight:500">실용성 (PQ)</text>
-                <text transform="translate(12 175) rotate(-90)" text-anchor="middle" style="font-size:.75rem;font-weight:500">감성 (HQ)</text>
-                <path d="M257 176L309 139" stroke="#FD234E" stroke-width="1.6" fill="none" marker-end="url(#ah2)" opacity=".7"/>
-                <circle cx="254.2" cy="180.2" r="7" fill="#999"/><circle cx="318.3" cy="133.7" r="7" fill="#FD234E"/>
-                <text class="s" x="254" y="203" text-anchor="middle">기존 (n=14)</text><text class="s" x="254" y="217" text-anchor="middle">PQ 4.5 / HQ 3.9</text>
-                <text x="318" y="113" text-anchor="middle" style="font-size:.75rem;fill:#FD234E;font-weight:500">리디자인 (n=18)</text>                <text x="318" y="158" text-anchor="middle" style="font-size:.75rem;fill:#FD234E">PQ 5.6 / HQ 4.8</text>
-              </g>
-            </svg>
-            <p style="font-size:.875rem;margin-top:.375rem">리디자인 버전(n=18)이 기존 버전(n=14)보다 실용성(PQ)과 감성(HQ) 모두 높게 평가받았습니다.</p>
-          </div>
-        </div>
-        <p class="note" style="margin-top:1.25rem">대안 간 비교 평가 · 기존 버전 (n=14), 리디자인 버전 (n=18) · 2024.11</p>
-      </section>
+  <div class="mock">
+    <img src="img/tv-ipad_mockup.webp" alt="태블릿 목업 속 파친코 상세 페이지">
+    <div>
+      <span class="pill" style="margin-bottom:18px">Prototype</span>
+      <h3>상세 페이지 안에서<br>작동하는 화면을<br>확인하실 수 있습니다.</h3>
+      
+      <a class="btn" href="https://claude.ai/artifact/WYrCinGYavFJ1vgAxDRDhK" target="_blank" rel="noopener">프로토타입 전체 체험하기 ↗</a>
     </div>
   </div>
-  <nav class="pager" aria-label="다른 파일"><a href="#poppin"><span class="mono muted">← Prev · File 01</span><b>POPPIN</b></a><a href="#willchair"><span class="mono muted">Next · File 03 →</span><b>윌체어</b></a></nav>
-</article>
+</section>
+
+<section class="reveal" id="process">
+  <div class="sh">
+    <span class="pill">Process</span>
+    <h2>실제 크기로 확인하며<br>어색한 원인을 찾아 개선했습니다</h2>
+    <p>AI 프로토타입을 실제 크기로 확인하며 문제를 찾고,<br>모션과 에셋의 구현 조건을 구체화했습니다.</p>
+  </div>
+  <p class="wk-cap" style="margin:64px 0 0">작업 유형 · 리서치 및 기능 기획(팀 프로젝트), 프로토타입 제작(개인 프로젝트) &nbsp;·&nbsp; 소요 시간 2일 (팝콘 애니메이션 제작 → 프로토타입 적용까지)</p>
+  <div class="wk-tools" style="margin-top:28px">
+    <div class="n">Tool</div><div><h4>Figma</h4><p>화면 디자인에 사용했습니다.</p></div>
+    <div><h4>ChatGPT</h4><p>팝콘 애니메이션을 제작했습니다.</p></div>
+    <div><h4>Claude</h4><p>프로토타입에 인터랙션을 적용했습니다.</p></div>
+  </div>
+  <div class="wk-flow">
+    <div class="n">Flow</div><div><h4>팝콘 애니메이션 제작</h4><p>ChatGPT로 팝콘 모션과 에셋을 만들었습니다.</p></div>
+    <div><h4>프로토타입 적용</h4><p>Claude로 상세 페이지에 인터랙션을 적용했습니다.</p></div>
+    <div><h4>실제 크기로 확인</h4><p>AI 프로토타입을 실제 크기로 보며 어색한 부분을 찾았습니다.</p></div>
+  </div>
+  <div class="wk-fix">
+    <div class="card"><div class="k">01 / Motion &amp; Asset</div><h3>어색한 움직임과 형태를 개선했습니다</h3>
+      <div class="wk-row"><b>형태</b><span>같은 팝콘 반복 → 크기와 형태가 다른 팝콘 8개 제작</span></div>
+      <div class="wk-row"><b>명암</b><span>그림자 방향 제각각 → 좌상단 광원 기준으로 통일</span></div>
+      <div class="wk-row"><b>낙하</b><span>좌우 반복 → 중앙에서 위치·시차를 불규칙하게</span></div></div>
+    <div class="card"><div class="k">02 / Spatial Depth</div><h3>평면 적층에서 3D 공간 기반으로 자연스러움을 더했습니다</h3>
+      <div class="wk-row"><b>문제</b><span>위로만 겹쳐 깊이감이 부족하고 컵 벽 관통(클리핑)</span></div>
+      <div class="wk-row"><b>설계</b><span>x·y·z 깊이, 중력·충돌, 컵 경계 조건 적용</span></div>
+      <div class="wk-row"><b>검증</b><span>앞뒤 적층, 컵 벽 간격, 기존 알의 위치·레이어 유지</span></div></div>
+  </div>
+</section>
+
+<section class="reveal res-wrap" id="result">
+  <div class="sh">
+    <span class="pill">Result</span>
+    <h2>체류시간이 79% 늘었습니다.<span style="display:block;margin-top:10px;font-size:20px;font-weight:400;color:var(--ink2)">(평균 38초 → 68초)</span></h2>
+  </div>
+  <p class="note">※ 수치는 2024년 검증 당시 디자인 기준이며, 이후 디자인이 바뀌어 참고용으로 정리했습니다.</p>
+</section>
+
+</main>
+
+<nav class="pager" aria-label="다른 파일"><a href="#poppin">← Prev · File 01 POPPIN</a><a href="#willchair">Next · File 03 윌체어 →</a></nav>
+</div></template>
 
 <!-- ================= WILLCHAIR ================= -->
 <article id="willchair" class="case" hidden style="--file:#F4947B" data-name="WILLCHAIR" data-num="03">
@@ -575,7 +541,7 @@
       </section>
     </div>
   </div>
-  <nav class="pager" aria-label="다른 파일"><a href="https://claude.ai/artifact/WYrCinGYavFJ1vgAxDRDhK" target="_blank" rel="noopener"><span class="mono muted">← Prev · File 02</span><b>TVING 공개예정탭</b></a><a href="#poppin"><span class="mono muted">Next · File 01 →</span><b>POPPIN</b></a></nav>
+  <nav class="pager" aria-label="다른 파일"><a href="#tving"><span class="mono muted">← Prev · File 02</span><b>TVING 공개예정탭</b></a><a href="#poppin"><span class="mono muted">Next · File 01 →</span><b>POPPIN</b></a></nav>
 </article>
 
 </div>
@@ -583,4 +549,5 @@
 <script src="js/main.js"></script>
 
 <script src="js/poppin.js"></script>
+<script src="js/tving.js"></script>
 </body></html>

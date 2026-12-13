@@ -118,71 +118,6 @@
   /* a new star rises straight up from the bottom edge of the About Me sky to a random spot (drawn in the sky's canvas, so it stays inside the box) */
   function launch(){var sky=document.getElementById('sky');if(sky&&sky.newStar)sky.newStar()}
 
-  /* popcorn prototype (placeholder asset) */
-  var cup=document.getElementById('cup');
-  var NS='http://www.w3.org/2000/svg';
-  cup.innerHTML='<defs>'+
-    '<radialGradient id="kg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFF6D2"/><stop offset=".6" stop-color="#F6DC8E"/><stop offset="1" stop-color="#D9AE52"/></radialGradient>'+
-    '<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>'+
-    '<clipPath id="cc"><path d="M46 70L154 70L140 232L60 232Z"/></clipPath></defs>'+
-    '<ellipse cx="100" cy="252" rx="52" ry="8" fill="#000" opacity=".35"/>'+
-    '<g id="ks" clip-path="url(#cc)"></g><g id="top"></g>'+
-    '<path d="M46 70L154 70L140 232L60 232Z" fill="url(#gl)" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>'+
-    '<path d="M58 222L142 222L140 240L60 240Z" fill="#C01F3F"/>'+
-    '<path d="M44 70Q100 78 156 70" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>';
-  function seed(n){var s=n;return function(){s=(s*9301+49297)%233280;return s/233280}}
-  var rnd=seed(7),ks=cup.querySelector('#ks'),tp=cup.querySelector('#top');
-  var groups=[[],[],[]];
-  function addK(parent,x,y,r,g){
-    var c=document.createElementNS(NS,'circle');
-    c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('fill','url(#kg)');
-    c.setAttribute('class','kn');c.style.transitionDelay=(Math.random()*.18)+'s';
-    parent.appendChild(c);groups[g].push(c);
-  }
-  /* rows from bottom to top, level 1: y 200-228, level 2: y 150-198, level 3: y 78-148 + mound */
-  function fill(yFrom,yTo,g,step){
-    for(var y=yFrom;y>=yTo;y-=step){
-      var t=(y-70)/162;
-      var w=54-(1-t)*14; /* width follows the cup taper */
-      var left=100-w+8,right=100+w-8;
-      for(var x=left;x<=right;x+=15){addK(ks,x+(rnd()-.5)*7,y+(rnd()-.5)*5,9+rnd()*3,g)}
-    }
-  }
-  fill(226,202,0,13);fill(196,150,1,13);fill(146,80,2,13);
-  [[60,66,12],[82,58,13],[104,54,13],[126,58,13],[144,66,12],[92,44,11],[116,46,11],[72,50,10],[136,50,10]].forEach(function(p){addK(tp,p[0],p[1],p[2],2)});
-
-  var lvl=0,cta=document.getElementById('cta'),badge=document.getElementById('badge'),
-      tt=document.getElementById('tt'),tpEl=document.getElementById('tp'),dots=document.getElementById('dots').children,
-      again=document.getElementById('again'),done=false;
-  function render(){
-    groups.forEach(function(g,i){g.forEach(function(c){c.classList.toggle('on',i<lvl)})});
-    for(var i=0;i<3;i++)dots[i].classList.toggle('on',i<lvl);
-    if(done){
-      badge.textContent='팝콘 준비 완료';badge.classList.add('done');
-      tt.innerHTML='파친코 공개 2일 전,<br>4,231명이 팝콘을 준비했어요.';
-      tpEl.textContent='‘파친코’ 공개일에 만나요 🍿';
-      cta.textContent='알림 신청 완료';cta.disabled=true;again.hidden=false;return;
-    }
-    again.hidden=true;cta.disabled=false;badge.classList.toggle('done',lvl>=3);
-    if(lvl<3){
-      badge.textContent='팝콘 준비 중';
-      tt.innerHTML=lvl===0?'팝콘을 채워<br>기대감을 표현해보세요':'조금만 더!<br>팝콘이 차오르고 있어요';
-      tpEl.textContent=lvl===0?'팝콘을 3번 채우면 팝콘이 준비돼요.':'팝콘을 '+(3-lvl)+'번 더 채우면 준비돼요.';
-      cta.textContent='팝콘 채우기 ('+lvl+'/3)';
-    }else{
-      badge.textContent='팝콘 준비 완료';
-      tt.innerHTML='팝콘이 준비됐어요!<br>콘텐츠가 공개되면 알려드릴까요?';
-      tpEl.textContent='가장 먼저 알려드릴게요.';
-      cta.textContent='가장 먼저 알림 받기';
-    }
-  }
-  cta.addEventListener('click',function(){
-    if(lvl<3){lvl++}else{done=true}
-    render();
-  });
-  again.addEventListener('click',function(){lvl=0;done=false;render()});
-  render();
-
   route();
 })();
       /* constellation timeline (from Figma) */
@@ -404,7 +339,9 @@
   /* POPPIN: transparent bar over hero */
   (function(){
     var bar=document.querySelector('.bar');if(!bar)return;
-    function u(){if(location.hash!=='#poppin'){bar.classList.remove('over');return}bar.classList.toggle('over',window.scrollY<window.innerWidth/1920*934-70*(parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1))}
+    function u(){
+      if(location.hash==='#tving'){var th=document.getElementById('tvHost'),he=th&&th.shadowRoot&&th.shadowRoot.querySelector('.hero');bar.classList.toggle('over',!!he&&window.scrollY<he.offsetHeight-bar.offsetHeight);return}
+      if(location.hash!=='#poppin'){bar.classList.remove('over');return}bar.classList.toggle('over',window.scrollY<window.innerWidth/1920*934-70*(parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1))}
     window.addEventListener('scroll',u,{passive:true});window.addEventListener('hashchange',function(){setTimeout(u,60)});window.addEventListener('resize',u);u();
   })();
 

@@ -559,3 +559,13 @@ a.gfile:hover{transform:translateY(-.5rem)}
 .p-hint button:hover{background:rgba(255,255,255,.34)}
 @media (max-width:1300px){.p-hint{display:none}}
 @media (max-width:900px){.p-hint{display:block;position:static;width:auto;text-align:center;color:var(--ink)}.p-hint button{background:var(--surface);color:var(--ink)}}
+
+/* TVING detail (dark-only page in #tvHost shadow root, js/tving.js) */
+#tving{display:flow-root}#tvHost{display:block;margin-top:-3.5625rem;width:100vw;margin-left:calc(50% - 50vw)}
+html.tv-on,html.tv-on body{background:#111}
+html.tv-on .bar:not(.over){background:color-mix(in srgb,#0E0F12 88%,transparent);border-bottom-color:#26272C}
+html.tv-on .bar,html.tv-on .bar .logo{color:#F2F2F2}
+html.tv-on .bar .nav a,html.tv-on .bar .theme-tg{color:#B4B4B8}
+html.tv-on .bar .nav a:hover,html.tv-on .bar .theme-tg:hover{color:#F2F2F2;background:rgba(255,255,255,.08)}
+html.tv-on .bar.over .nav a,html.tv-on .bar.over .theme-tg{color:#F9FAFB}
+html.tv-on .progress{background:#fff}
