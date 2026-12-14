@@ -570,3 +570,15 @@ html.tv-on .bar .nav a:hover,html.tv-on .bar .theme-tg:hover{color:#F2F2F2;backg
 html.tv-on .bar.over .nav a,html.tv-on .bar.over .theme-tg{color:#F9FAFB}
 html.tv-on .progress{background:#fff}
 html.tv-on .bar .logo{--logo-color:#D9DADD}
+
+/* Willchair detail (light coral page in #wcHost shadow root, js/willchair.js) */
+#willchair{display:flow-root}#wcHost{display:block;margin-top:-3.5625rem;width:100vw;margin-left:calc(50% - 50vw)}
+html.wc-on{overflow-x:hidden}
+html.wc-on,html.wc-on body{background:#FFF9F5}
+html.wc-on .bar{background:color-mix(in srgb,#FFF9F5 88%,transparent);border-bottom-color:#F2DDD3}
+html.wc-on .bar,html.wc-on .bar .logo{color:#3B2823}
+html.wc-on .bar .logo{--logo-color:#F4917B}
+html.wc-on .bar .logo i::after{background:#E56B52}
+html.wc-on .bar .nav a,html.wc-on .bar .theme-tg{color:#6E5750}
+html.wc-on .bar .nav a:hover,html.wc-on .bar .theme-tg:hover{color:#3B2823;background:rgba(229,107,82,.1)}
+html.wc-on .progress{background:#F8B8A8}

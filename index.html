@@ -1,10 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="css/style.css"><link rel="preload" href="css/tving.css" as="style"><link rel="preload" href="css/poppin.css" as="style"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="css/style.css"><link rel="preload" href="css/tving.css" as="style"><link rel="preload" href="css/willchair.css" as="style"><link rel="preload" href="css/poppin.css" as="style"></head><body>
 <title>Nahyeon Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@400&display=swap">
 
 <header class="bar">
   <div class="bar-in">
@@ -68,7 +68,7 @@
         </div>
       </a>
       <a class="gfile" href="#willchair" data-k="ui research">
-        <figure class="th" role="img" aria-label="썸네일 자리 · 03_willchair/thumbnail.png"></figure>
+        <figure class="th" role="img" aria-label="윌체어 가게 상세 화면과 홈 화면이 담긴 휴대폰 2대" style="background:#F3F4F6 url(img/th-willchair.webp) center/cover no-repeat"></figure>
         <div class="tx">
           <h3>Willchair</h3>
           <p class="one">교통약자의 외출에 필요한 믿을 수 있는 정보 구조를 설계했습니다.</p>
@@ -392,168 +392,182 @@
 </div></template>
 
 <!-- ================= WILLCHAIR ================= -->
-<article id="willchair" class="case" hidden style="--file:#F4947B" data-name="WILLCHAIR" data-num="03">
-  <header class="case-head">
-    <div class="crumb mono"><a href="#home">Files</a><span class="muted">/</span><i class="dot"></i><span>File 03 · 윌체어</span></div>
-    <h1>교통약자의 외출에 필요한<br>믿을 수 있는 정보 구조를 설계했습니다</h1>
-    <p class="lead">배리어프리 가게 정보 서비스 ‘윌체어’의 리텐션 전략을 설계했습니다.</p>
-    <div class="tags"><span class="tag">앱 UX/UI</span><span class="tag">유저 리서치</span></div>
-    <div class="label">
-      <dl class="meta">
-        <div><dt>DATE</dt><dd>2024.03–2024.06 (3개월)</dd></div>
-        <div><dt>TYPE</dt><dd>산학협력 · 팀 프로젝트 (4명)</dd></div>
-        <div><dt>ROLE</dt><dd>UX Research · UX/UI Design</dd></div>
-        <div><dt>RESULT</dt><dd>심층 인터뷰를 통한 서비스 전략 도출</dd></div>
-      </dl>
-      <figure class="ph r169"><div class="in"><span class="code">03_willchair/cover.png</span><span class="d">커버 · 폰 목업 2장 + 흑백 배경 사진 (p.20)</span></div></figure>
+<article id="willchair" class="case" hidden style="--file:#F4947B" data-name="WILLCHAIR" data-num="03"><div id="wcHost"></div></article>
+<template id="wcTpl"><link rel="stylesheet" href="css/willchair.css">
+<div class="wc" id="wcRoot">
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hs" id="hs">
+    <img class="hs-bg" src="img/wc-hero-bg.webp" alt="" width="1339" height="1102">
+    <div class="hs-f1"></div><div class="hs-f2"></div>
+    <div class="hs-tx">
+      <h1>교통약자의 외출에 필요한<br><em>믿을 수 있는 정보 구조</em>를<br>설계했습니다</h1>
+      <p>배리어프리 가게 정보 서비스 ‘윌체어’의 리텐션 전략을<br>기획하고, 화면을 설계했습니다.</p>
+      <div class="hs-rr">
+        <div class="r"><span class="k">팀 프로젝트</span><div><b>2024.03 – 2024.06</b><em>산학협력 · 심층 인터뷰, 기능 기획, UX/UI 디자인 담당</em></div></div>
+      </div>
     </div>
-  </header>
-
-  <div class="layout">
-    <nav class="toc" aria-label="섹션 목차"><div class="t">Index</div></nav>
-    <div class="body">
-
-      <section class="sec" data-label="Request">
-        <div class="eyebrow">Request</div>
-        <h2>정보 공유가 일어나지 않는 이유를 찾았습니다</h2>
-        <div class="two" style="gap:2.5rem;align-items:stretch;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
-          <div class="card dark" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:15rem"><div class="eyebrow">Client request</div><h3 style="font-size:clamp(1.25rem,2.4vw,1.875rem);line-height:1.5">“사용자가 정보를 활발하게 공유하고, 계속 사용할 수 있도록 전략을 제시해 주세요.”</h3></div>
-          <div><div class="mono muted">About</div><p style="font-family:var(--f-disp);font-weight:800;font-size:2.125rem;letter-spacing:-.03em;color:#F4947B;margin:.25rem 0 .75rem">윌체어</p><p style="color:var(--ink2)">교통약자를 위한 배리어프리 가게 정보 서비스로 내 주변 배리어프리 가게와 정보를 제공합니다. 클라이언트 요청을 풀기 위해 지금 서비스는 왜 사용자 간 정보 공유가 일어나지 않는지 확인했습니다.</p></div>
-        </div>
-        <div class="two" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.75rem">
-          <div class="card" style="padding:1.375rem"><div class="mono muted">01 · Research</div><h3 style="font-size:1.1875rem;margin-top:.625rem">사용자 관찰 및 인터뷰</h3><p>윌체어 커뮤니티를 관찰하고 휠체어 이용자를 인터뷰 했습니다.</p></div>
-          <div class="card" style="padding:1.375rem"><div class="mono muted">02 · Insight</div><h3 style="font-size:1.1875rem;margin-top:.625rem">어피니티 다이어그램</h3><p>리서치와 발화 내용을 구조화해 인사이트를 도출했습니다.</p></div>
-          <div class="card" style="padding:1.375rem"><div class="mono muted">03 · Solution</div><h3 style="font-size:1.1875rem;margin-top:.625rem">프로토타입 설계</h3><p>프로토타입을 만든 뒤 실제 휠체어 이용자의 피드백을 받았습니다.</p></div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Research · 관찰">
-        <div class="eyebrow">Research</div>
-        <h2>정보 공유를 위한 오픈채팅, 답변자는 한 명이었습니다</h2>
-        <div class="two" style="gap:3rem;align-items:start">
-          <div>
-            <p class="note" style="margin-bottom:.75rem">윌체어가 운영하는 오픈채팅에 참여해 1주일 동안 관찰했습니다.</p>
-            <ol class="rows" style="border-top:.0625rem solid var(--ink)">
-              <li><span class="k">01</span><div><span class="mono muted" style="margin:0">Observation</span><b>질문에 답하는 사람은 ‘윌체어 관리자’ 한 사람</b></div></li>
-              <li><span class="k">02</span><div><span class="mono muted" style="margin:0">Hypothesis</span><b>알고 있는 정보가 적어 공유가 어려운 것은 아닐까?</b></div></li>
-              <li><span class="k">03</span><div><span class="mono muted" style="margin:0">Research question</span><b>그렇다면 교통약자는 어디서 정보를 얻고 누구와 나눌까?</b></div></li>
-            </ol>
-          </div>
-          <div class="strip c2">
-            <figure><div class="ph r916"><div class="in"><span class="code">03_willchair/screens/22_chat-1.png</span><span class="d">오픈채팅 캡처 (닉네임 모자이크)</span></div></div></figure>
-            <figure><div class="ph r916"><div class="in"><span class="code">03_willchair/screens/22_chat-2.png</span><span class="d">오픈채팅 캡처 (닉네임 모자이크)</span></div></div></figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Research · 인터뷰">
-        <div class="eyebrow">Research</div>
-        <h2>교통약자는 어디서 정보를 얻고, 누구와 나눌까?</h2>
-        <div class="two" style="gap:3rem;align-items:start;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)">
-          <div>
-            <figure class="ph r32"><div class="in"><span class="code">03_willchair/photos/23_interview.jpg</span><span class="d">인터뷰 현장 사진 (얼굴 비식별 처리)</span></div></figure>
-            <p class="note" style="margin-top:.625rem">대면 심층 인터뷰 + 어피니티 다이어그램 · 휠체어 이용자 3명 · 2024.05</p>
-            <p style="font-size:clamp(1.375rem,2.4vw,1.875rem);font-weight:800;letter-spacing:-.03em;line-height:1.45;color:#E07A63;margin-top:1.5rem">“좋은 가게를 찾으면<br>같은 동호회 사람한테 알려줘요.”</p>
-          </div>
-          <div>
-            <div class="mono muted" style="display:grid;grid-template-columns:minmax(0,1.3fr) 1.5rem minmax(0,1fr);gap:0 .75rem;margin-bottom:.5rem"><span>User</span><span></span><span>Insight</span></div>
-            <div style="display:grid;gap:.625rem">
-              <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 1.5rem minmax(0,1fr);gap:.75rem;align-items:center"><div class="q" style="padding:.875rem 1rem">날씨에 따라 나가도 될지, 어떻게 이동할지 결정해요.</div><span class="muted">→</span><b>날씨에 따른 외출 계획의 변동성</b></div>
-              <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 1.5rem minmax(0,1fr);gap:.75rem;align-items:center"><div class="q" style="padding:.875rem 1rem">이동 중 필요한 편의 시설 위치도 미리 확인해야 해요.</div><span class="muted">→</span><b>편의시설 정보의 필요성</b></div>
-              <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 1.5rem minmax(0,1fr);gap:.75rem;align-items:center"><div class="q" style="padding:.875rem 1rem">먼저 다녀온 사람이 있는 가게 위주로 장소를 골라요.</div><span class="muted">→</span><b>휠체어 이용자 정보에 대한 신뢰</b></div>
-              <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 1.5rem minmax(0,1fr);gap:.75rem;align-items:center"><div class="q" style="padding:.875rem 1rem">가게가 좋았다면 동호회 사람들과 공유해요.</div><span class="muted">→</span><b>같은 그룹 안의 자발적인 공유</b></div>
-            </div>
-            <div class="card dark" style="margin-top:1.5rem;padding:1.25rem 1.5rem"><b style="font-size:clamp(1rem,1.7vw,1.1875rem);letter-spacing:-.02em;line-height:1.5">윌체어는 교통약자 맞춤 정보 구조와, 실제 경험 기반의 신뢰할 수 있는 정보가 부족했습니다.</b></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Insight">
-        <div class="eyebrow">Insight</div>
-        <h2>필요한 정보는 서비스 밖에 있었습니다</h2>
-        <div class="two" style="gap:3rem;align-items:stretch">
-          <ol class="rows">
-            <li><span class="k">01</span><div><b>외출 시 날씨와 편의시설 정보 필수</b><span>날씨 정보와 인근 편의시설 위치를 꼭 알아야 하지만, 서비스 안에서 확인할 수 없었습니다.</span></div></li>
-            <li><span class="k">02</span><div><b>정보의 기준은 ‘같은 휠체어 이용자’</b><span>방문하고 보니 가게 이용이 어려웠던 경험이 있어 먼저 다녀온 사람의 정보를 선호했습니다.</span></div></li>
-            <li><span class="k">03</span><div><b>좋은 정보는 내 지인과 공유</b><span>가진 정보가 제한적이라, 좋은 정보가 생기면 내 지인에게 자발적으로 공유하는 편입니다.</span></div></li>
-          </ol>
-          <div class="night-panel" style="display:flex;flex-direction:column;justify-content:center">
-            <div class="mono" style="color:var(--night-ink2);margin-bottom:1rem">How might we?</div>
-            <p style="font-size:clamp(1.375rem,2.6vw,2.125rem);font-weight:800;letter-spacing:-.03em;line-height:1.4">정보를 가진 소수의 경험을 정보가 필요한 다수에게 어떻게 전달할 수 있을까?</p>
-            <p class="cap" style="margin-top:1.25rem">지역별 휠체어 이용자의 경험을 사용자에게 제공해 믿을 수 있는 외출 경험 만드는 서비스 전략을 세웠습니다.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Strategy">
-        <div class="eyebrow">Strategy · Core value</div>
-        <h2><span style="color:#E8795F">ONE STOP 탐색 동선,</span> 믿을 수 있는 정보를 한곳에서</h2>
-        <div class="two">
-          <div class="card"><div class="mono muted">01</div><h3 style="margin-top:.75rem">각 지역 휠체어 이용자의<br>정보와 후기 제공</h3><p>각 지역의 휠체어 이용자로 서포터즈를 구성해, 이들의 후기와 가게 추천 정보가 서비스 전면에 보이게 했습니다.</p></div>
-          <div class="card dark"><div class="mono" style="color:#F4947B">02</div><h3 style="margin-top:.75rem">외출의 필수 조건을<br>한곳에서 확인</h3><p>날씨에 따라 안전하게 외출할 수 있는 가이드와 외출 과정에서 필요한 편의시설 정보를 함께 표시했습니다.</p></div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Solution 01">
-        <div class="eyebrow">Solution 01</div>
-        <h2>외출에 필요한 정보를 한 번에 확인하고 안전한 외출 계획을 세워요</h2>
-        <div class="night-panel">
-          <div class="strip c3" style="grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);align-items:start">
-            <figure><div class="mono" style="color:var(--night-ink2);margin-bottom:.625rem">Before</div><div class="ph night r916"><div class="in"><span class="code">03_willchair/screens/26_before.png</span><span class="d">기존 지도 화면</span></div></div><figcaption class="cap">외출에 필요한 정보가 부족했습니다.</figcaption></figure>
-            <figure><div class="mono" style="color:var(--night-ink2);margin-bottom:.625rem">After</div><div class="ph night r916"><div class="in"><span class="code">03_willchair/screens/26_home.png</span><span class="d">필터 칩 · 날씨 배너 · 배테랑 추천 가게</span></div></div><figcaption class="cap">필터 칩으로 필요한 위치 정보 확인 / 날씨가 반영된 지도와 날씨 정보 배너로 안전한 외출 가이드 제공</figcaption></figure>
-            <figure><div class="mono" style="color:var(--night-ink2);margin-bottom:.625rem">After</div><div class="ph night r916"><div class="in"><span class="code">03_willchair/screens/26_route.png</span><span class="d">경유 경로 · 날씨 경고 · 제보 버튼</span></div></div><figcaption class="cap">경유 경로 설정 · 안전한 이동 경로 제안 · 경로 주변 배리어/편의시설 표시 · 즉시 제보 버튼</figcaption></figure>
-          </div>
-        </div>
-        <ol class="rows" style="margin-top:2rem">
-          <li><span class="k">01</span><b>편의시설이 필요한 상황을 위한 경유 경로 설정</b></li>
-          <li><span class="k">02</span><b>날씨 예보에 따른 안전한 이동 경로 제안</b></li>
-          <li><span class="k">03</span><b>경로 주변 배리어 정보와 편의시설 정보 표시</b></li>
-          <li><span class="k">04</span><b>이동 중 배리어 발견 시 즉시 제보할 수 있는 플로팅 버튼</b></li>
-        </ol>
-      </section>
-
-      <section class="sec" data-label="Solution 02">
-        <div class="eyebrow">Solution 02</div>
-        <h2>휠체어 이용자의 정보를 먼저 확인해요</h2>
-        <div class="night-panel">
-          <div class="strip c3" style="grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);align-items:start">
-            <figure><div class="mono" style="color:var(--night-ink2);margin-bottom:.625rem">Before</div><div class="ph night r916"><div class="in"><span class="code">03_willchair/screens/27_before.png</span><span class="d">기존 가게 상세</span></div></div><figcaption class="cap">실제 휠체어 이용자의 후기를 확인하기 어려웠습니다.</figcaption></figure>
-            <figure><div class="mono" style="color:var(--night-ink2);margin-bottom:.625rem">After</div><div class="ph night r916"><div class="in"><span class="code">03_willchair/screens/27_veteran-list.png</span><span class="d">베테랑 추천 가게 리스트</span></div></div><figcaption class="cap">지역별 휠체어 이용자가 제보한 가게 정보 확인</figcaption></figure>
-            <figure><div class="mono" style="color:var(--night-ink2);margin-bottom:.625rem">After</div><div class="ph night r916"><div class="in"><span class="code">03_willchair/screens/27_detail.png</span><span class="d">배리어프리 정보 · 후기</span></div></div><figcaption class="cap">실제 방문 시 문제가 없도록 자세한 배리어프리 정보 제공 · 휠체어 이용자의 시선에서 신뢰할 수 있는 후기 제공</figcaption></figure>
-          </div>
-        </div>
-        <div class="two" style="margin-top:2rem;align-items:start">
-          <div><div class="mono muted" style="margin-bottom:.625rem">‘베테랑’ 서포터즈</div>
-            <dl class="meta"><div><dt>모집 대상</dt><dd>각 지역의 축적된 정보를 가진 휠체어 이용자</dd></div><div><dt>모집 방법</dt><dd>각 지역 복지관을 통해 모집하고, 적절한 리워드를 제공합니다.</dd></div></dl></div>
-          <div></div>
-        </div>
-      </section>
-
-      <section class="sec" data-label="Result">
-        <div class="eyebrow">Result</div>
-        <h2>정보가 공유되는 구조를 만들고, 활용 범위를 확장했습니다</h2>
-        <div class="two" style="gap:3rem;align-items:start">
-          <div>
-            <ol class="rows">
-              <li><span class="k">01</span><div><b>신뢰할 수 있는 정보망을 만들었습니다</b><span>‘베테랑’ 서포터즈로 휠체어 이용자가 직접 방문한 곳을 공유하고, 추천 가게와 후기를 확인할 수 있는 구조를 제안했습니다.</span></div></li>
-              <li><span class="k">02</span><div><b>외출할 때마다 쓸 이유를 만들었습니다</b><span>장소 정보 제공에 그치지 않고 날씨 맞춤 외출 가이드와 경로 및 가게 인근 편의시설 정보로 서비스 활용 범위를 넓혔습니다.</span></div></li>
-            </ol>
-            <div class="card" style="margin-top:1.75rem"><div class="eyebrow">Feedback &amp; limitation</div><p style="margin:0;color:var(--ink)">인터뷰를 진행했던 분께 개선안을 보여드린 뒤 <span class="hl">서포터즈와 편의시설 위치에 대한 긍정적인 피드백</span>을 얻을 수 있었습니다. 다만, 3명의 활발한 외부 활동이 있는 휠체어 이용자를 대상으로 조사해 다양한 이용 환경을 충분히 반영하지 못했습니다. 이후 다양한 사용자를 대상으로 리서치 범위를 넓힐 필요가 있습니다.</p></div>
-          </div>
-          <div>
-            <div class="mono muted" style="margin-bottom:.625rem">After</div>
-            <div class="strip c2">
-              <figure><div class="ph r916"><div class="in"><span class="code">03_willchair/screens/28_after-1.png</span><span class="d">실제 서비스 · 편의시설 필터</span></div></div></figure>
-              <figure><div class="ph r916"><div class="in"><span class="code">03_willchair/screens/28_after-2.png</span><span class="d">실제 서비스 · 정보 제공자 표기</span></div></div></figure>
-            </div>
-            <p class="note" style="margin-top:.75rem;color:var(--ink2)">프로젝트 이후 실제 서비스에도 편의시설 정보와 정보 제공자 표기가 생긴 것을 확인했습니다. 리서치에서 찾은 니즈가 실제로 중요한 문제였음을 간접적으로 확인했습니다.</p>
-          </div>
-        </div>
-      </section>
+    <div class="hs-pbox" id="pbox"><div class="hs-phi" id="phi">
+      <img class="p1" src="img/wc-hero-route.webp" alt="윌체어 경로 화면 목업" width="814" height="764">
+      <img class="p2" src="img/wc-hero-home.webp" alt="윌체어 홈 화면 목업" width="852" height="734">
+      <img class="lg" src="img/wc-logo.webp" alt="WillChair" width="191" height="97">
+    </div></div>
+  </div>
+</section>
+<!-- REQUEST (from Figma: Section - Background) -->
+<section id="about" class="bgs">
+  <div class="wrap">
+    <div class="bq reveal">
+      <img class="bq-ph" src="img/wc-request.webp" alt="" width="535" height="284">
+      <span class="bq-q">“</span>
+      <small>CLIENT REQUEST</small>
+      <p>사용자가 정보를 활발하게 공유하고, <br>계속 사용할 수 있도록 전략을 제시해 주세요.</p>
+    </div>
+    <div class="bq-cards">
+      <div class="bc bc1 reveal"><img class="pin" src="img/wc-pin.webp" alt="" width="112" height="112"><img class="pin" src="img/wc-pin.webp" alt="" width="112" height="112" aria-hidden="true"><img class="pin" src="img/wc-pin.webp" alt="" width="112" height="112" aria-hidden="true"><div class="bc-t"><div class="k">ABOUT</div><h3>윌체어</h3><p>교통약자를 위한 배리어프리 가게 정보 서비스로, <br>내 주변 배리어프리 가게와 정보를 제공합니다.</p></div></div>
+      <div class="bc bc2 reveal d1"><div class="bc-t"><div class="k">MY QUESTION</div><h3>왜 공유가 일어나지 않을까?</h3><p>클라이언트 요청을 풀기 위해, 지금 서비스에서 왜 사용자 간 정보 공유가 일어나지 않는지부터 확인했습니다.</p></div><img class="chat" src="img/wc-chat.webp" alt="" width="126" height="98"><img class="chat" src="img/wc-chat.webp" alt="" width="126" height="98" aria-hidden="true"><img class="chat" src="img/wc-chat.webp" alt="" width="126" height="98" aria-hidden="true"></div>
+    </div>
+    <div class="proc reveal">
+      <div class="proc-h"><span>PROCESS</span></div>
+      <div class="proc-c">
+        <div><div class="k">01 · RESEARCH</div><h3>사용자 관찰 및 인터뷰</h3><p>윌체어 커뮤니티를 관찰하고 휠체어 <br>이용자를 인터뷰했습니다.</p></div>
+        <div><div class="k">02 · INSIGHT</div><h3>어피니티 다이어그램</h3><p>리서치와 발화 내용을 구조화해 <br>인사이트를 도출했습니다.</p></div>
+        <div><div class="k">03 · SOLUTION</div><h3>프로토타입 설계</h3><p>프로토타입을 만든 뒤 실제 휠체어 <br>이용자의 피드백을 받았습니다.</p></div>
+      </div>
     </div>
   </div>
-  <nav class="pager" aria-label="다른 파일"><a href="#tving"><span class="mono muted">← Prev · File 02</span><b>TVING 공개예정탭</b></a><a href="#poppin"><span class="mono muted">Next · File 01 →</span><b>POPPIN</b></a></nav>
-</article>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" class="bgsoft">
+  <div class="wrap">
+    <span class="pill reveal"><i></i>Research</span>
+    <h2 class="reveal">정보 공유를 위한 오픈채팅,<br><em>답변자는 한 명이었습니다</em></h2>
+    <p class="lead reveal">윌체어가 운영하는 오픈채팅에 참여해 1주일 동안 관찰했습니다.</p>
+    <div class="flow">
+      <div class="fcard reveal"><div class="t">01 · OBSERVATION</div><h4>질문에 답하는 사람은<br>‘윌체어 관리자’ 한 사람</h4></div>
+      <div class="arr">→</div>
+      <div class="fcard reveal d1"><div class="t">02 · HYPOTHESIS</div><h4>알고 있는 정보가 적어<br>공유가 어려운 것은 아닐까?</h4></div>
+      <div class="arr">→</div>
+      <div class="fcard hl reveal d2"><div class="t">03 · RESEARCH QUESTION</div><h4>그렇다면 교통약자는 어디서 정보를 얻고 누구와 나눌까?</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section id="insight">
+  <div class="wrap">
+    <span class="pill reveal"><i></i>User &amp; Insight</span>
+    <h2 class="reveal">교통약자는 어디서 정보를 얻고,<br><em>누구와 나눌까?</em></h2>
+    <div class="method reveal"><span>대면 심층 인터뷰 + 어피니티 다이어그램</span><span>휠체어 이용자 3명</span><span>2024.05</span></div>
+    <div class="insights">
+      <div class="ins reveal">
+        <div class="ic">🌂</div>
+        <div><div class="tag">INSIGHT 01</div></div>
+        <h3>날씨와 편의시설 정보가<br>외출을 결정해요</h3>
+        <p class="q">날씨에 따라 나가도 될지, 어떻게 이동할지 결정해요. 이동 중 필요한 편의시설 위치도 미리 확인해야 해요.</p>
+      </div>
+      <div class="ins reveal d1">
+        <div class="ic">🤝</div>
+        <div><div class="tag">INSIGHT 02</div></div>
+        <h3>정보의 기준은<br>‘같은 휠체어 이용자’</h3>
+        <p class="q">방문하고 보니 가게 이용이 어려웠던 경험이 있어, 먼저 다녀온 사람이 있는 가게 위주로 장소를 골라요.</p>
+      </div>
+      <div class="ins reveal d2">
+        <div class="ic">💌</div>
+        <div><div class="tag">INSIGHT 03</div></div>
+        <h3>좋은 정보는<br>내 지인과 공유해요</h3>
+        <p class="q">“좋은 가게를 찾으면 같은 동호회 사람한테 알려줘요.” 가진 정보가 제한적이라, 같은 그룹 안에서 자발적으로 공유합니다.</p>
+      </div>
+    </div>
+    <img class="ins-ln reveal" src="img/wc-line-1.svg" alt="" aria-hidden="true" width="744" height="88">
+    <p class="concl reveal">윌체어는 교통약자 맞춤 정보 구조와, <b>실제 경험 기반의 신뢰할 수 있는 정보</b>가 부족했습니다.</p>
+    <img class="ins-ln2 reveal" src="img/wc-line-2.svg" alt="" aria-hidden="true" width="5" height="66">
+    <div class="hmw reveal">
+      <img class="hmw-img" src="img/wc-hmw.webp" alt="" width="623" height="218">
+      <small>HOW MIGHT WE?</small>
+      <p>정보를 가진 소수의 경험을 <br>정보가 필요한 다수에게 어떻게 전달할 수 있을까?</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY (from Figma: Section - STRATEGY) -->
+<section id="strategy" class="stg">
+  <div class="stg-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="stg-l reveal">STRATEGY</div>
+    <h2 class="stg-h reveal"><span class="l1">ONE STOP 탐색 동선</span><br>믿을 수 있는 정보를 한곳에서</h2>
+    <div class="stg-c">
+      <div class="sg reveal"><img class="sg-ic w" src="img/wc-icon-wheelchair.webp" alt="" aria-hidden="true" width="168" height="161"><div class="n">01</div><h3>각 지역 휠체어 이용자의<br>정보와 후기 제공</h3><p>각 지역의 휠체어 이용자로 서포터즈를 구성해, 이들의 후기와 <br>가게 추천 정보가 서비스 전면에 보이게 했습니다.</p></div>
+      <div class="sg reveal d1"><img class="sg-ic c" src="img/wc-icon-charger.webp" alt="" aria-hidden="true" width="158" height="165"><div class="n">02</div><h3>외출의 필수 조건을<br>한곳에서 확인</h3><p>날씨에 따라 안전하게 외출할 수 있는 가이드와, 외출 과정에서 <br>필요한 편의시설 정보를 함께 표시했습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION 01 (from Figma: Section - SOLUTION 01) -->
+<section id="sol1" style="padding-top:20px">
+  <div class="wrap">
+    <span class="pill reveal"><i></i>Solution 01</span>
+    <h2 class="reveal">외출에 필요한 정보를 한 번에 확인하고<br><em>안전한 외출 계획을 세워요</em></h2>
+    <div class="s1wrap">
+    <div class="s1st">
+      <span class="s1b reveal">Before</span>
+      <p class="s1d reveal">날씨, 인근 편의시설 위치 등 외출에 꼭 필요한 정보가 <br>한 서비스에서 이뤄지지 않던 문제</p>
+      <img class="s1old reveal" src="img/wc-s1-before.webp" alt="기존 지도 화면" width="246" height="500">
+      <div class="s1pw">
+        <div class="s1p h reveal d1"><img src="img/wc-s1-home.webp" alt="날씨 배너와 필터 칩" width="313" height="656"><span class="dm"></span><button class="hs" type="button" data-i="03" data-tx="필터 칩으로 필요한 위치 정보 확인" aria-label="필터 칩" style="left:9.42%;top:22.48%;width:87.54%;height:4.73%"><i class="bd" style="--bx:-34.5px;--by:1.6px"></i></button><button class="hs" type="button" data-i="04" data-tx="날씨 정보 배너로 날씨 확인 및 안전한 이동 가이드 제공" aria-label="날씨 정보 배너" style="left:7.51%;top:45.05%;width:84.98%;height:10.67%"><i class="bd" style="--bx:-16.5px;--by:7.3px"></i></button></div>
+        <div class="s1p r reveal d2"><img src="img/wc-s1-route.webp" alt="경유 경로 설정" width="313" height="656"><span class="dm"></span><button class="hs" type="button" data-i="01" data-tx="편의시설이 필요한 상황을 위한 경유 경로 설정" aria-label="경유 추가" style="left:66.93%;top:11.20%;width:24.28%;height:5.49%"><i class="bd" style="--bx:74.5px;--by:3.6px"></i></button><button class="hs" type="button" data-i="02" data-tx="날씨 예보에 따른 안전한 이동 경로 제안" aria-label="날씨 안내 배너" style="left:3.04%;top:23.70%;width:93.93%;height:5.79%"><i class="bd" style="--bx:-20.5px;--by:3.6px"></i></button><button class="hs" type="button" data-i="05" data-tx="경로 주변 배리어 정보와 편의시설 정보 표시" aria-label="배리어 정보" style="left:48.40%;top:46.11%;width:9.58%;height:4.57%"></button><button class="hs" type="button" data-i="05" data-tx="경로 주변 배리어 정보와 편의시설 정보 표시" aria-label="배리어 정보" style="left:20.29%;top:65.47%;width:9.58%;height:4.57%"></button><button class="hs" type="button" data-i="05" data-tx="경로 주변 배리어 정보와 편의시설 정보 표시" aria-label="편의시설 정보" style="left:63.42%;top:78.12%;width:9.58%;height:4.57%"><i class="bd" style="--bx:2.5px;--by:-32.1px"></i></button><button class="hs" type="button" data-i="05" data-tx="경로 주변 배리어 정보와 편의시설 정보 표시" aria-label="편의시설 정보" style="left:9.74%;top:77.06%;width:9.58%;height:4.57%"></button></div>
+      </div>
+    </div>
+      <div class="s1tip" role="tooltip" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION 02 -->
+<section id="sol2" class="bgsoft" style="padding-top:40px">
+  <div class="wrap">
+    <span class="pill reveal"><i></i>Solution 02</span>
+    <h2 class="reveal">가장 신뢰할 수 있는<br>휠체어 이용자의 정보를 <em>먼저 확인해요</em></h2>
+    <div class="s1wrap">
+    <div class="s1st">
+      <span class="s1b reveal">Before</span>
+      <p class="s1d reveal">실제 휠체어 이용자의 후기를 <br>확인하기 어려웠던 문제</p>
+      <img class="s1old reveal" src="img/wc-s2-before.webp" alt="기존 가게 상세 화면" width="246" height="500">
+      <div class="s1pw">
+        <div class="s1p h reveal d1"><img src="img/wc-s2-list.webp" alt="배테랑 추천 가게 리스트" width="313" height="656"><span class="dm"></span><button class="hs" type="button" data-i="01" data-tx="지역별 휠체어 이용자가 제보한 가게 정보 확인" aria-label="제보 가게 리스트" style="left:7.99%;top:38.87%;width:84.35%;height:21.34%"><i class="bd" style="--bx:-31.5px;--by:2.9px"></i></button><button class="hs" type="button" data-i="01" data-tx="지역별 휠체어 이용자가 제보한 가게 정보 확인" aria-label="배테랑 추천 가게 칩" style="left:9.27%;top:22.26%;width:34.19%;height:3.66%"></button></div>
+        <div class="s1p r reveal d2"><img src="img/wc-s2-detail.webp" alt="배리어프리 정보와 후기" width="313" height="656"><span class="dm"></span><button class="hs" type="button" data-i="02" data-tx="실제 방문 시 문제가 없도록 자세한 배리어프리 정보 제공" aria-label="배리어프리 정보" style="left:3.83%;top:33.84%;width:92.01%;height:13.87%"><i class="bd" style="--bx:-17px;--by:5.2px"></i></button><button class="hs" type="button" data-i="03" data-tx="휠체어 이용자의 시선에서 신뢰할 수 있는 후기 제공" aria-label="가게 후기" style="left:3.83%;top:49.54%;width:92.01%;height:36.74%"><i class="bd" style="--bx:-17px;--by:41.1px"></i></button></div>
+      </div>
+    </div>
+      <div class="s1tip" role="tooltip" aria-hidden="true"></div>
+    </div>
+    <div class="recruit s2rec reveal">
+      <h5>‘배테랑’ 서포터즈</h5>
+      <dl><dt>모집 대상</dt><dd>각 지역의 축적된 정보를 가진 휠체어 이용자</dd><dt>모집 방법</dt><dd>각 지역 복지관을 통해 모집하고, 적절한 리워드를 제공합니다.</dd></dl>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result">
+  <div class="wrap">
+    <span class="pill reveal"><i></i>Result</span>
+    <h2 class="reveal">정보가 공유되는 구조를 만들고,<br><em>활용 범위를 확장했습니다</em></h2>
+    <div class="res">
+      <div class="rcard reveal"><div class="n">01 · Core</div><h3>신뢰할 수 있는 정보망을 만들었습니다</h3><p>‘배테랑’ 서포터즈로 휠체어 이용자가 직접 방문한 곳을 공유하고, 추천 가게와 후기를 확인할 수 있는 구조를 제안했습니다.</p></div>
+      <div class="rcard reveal d1"><div class="n">02 · Extension</div><h3>외출할 때마다 쓸 이유를 만들었습니다</h3><p>장소 정보 제공에 그치지 않고 날씨 맞춤 외출 가이드와 경로 및 가게 인근 편의시설 정보로 서비스 활용 범위를 넓혔습니다.</p></div>
+    </div>
+    <div class="after reveal">
+      <div class="after-ph"><img src="img/wc-after.webp" alt="휠체어 이용자와 개선안을 함께 보는 피드백 인터뷰 현장" width="1024" height="768"></div>
+      <small>After</small>
+      <div class="ab"><h4>같은 휠체어 이용자가 직접 제공하는 정보라는 점에서 긍정적인 반응을 얻었습니다</h4><p>프로토타입을 만든 뒤 인터뷰했던 분께 개선안을 보여드렸고, 서포터즈 구성 방식에 대한 현실적인 조언도 들을 수 있었습니다.</p></div>
+      <div class="ab b2"><h4>리서치에서 찾은 니즈가<br>실제 서비스가 나아간 방향과 같았습니다</h4><p>프로젝트 이후 실제 서비스에도 편의시설 정보와 정보 제공자 표기가 생긴 것을 확인했습니다. 사용자를 만나기 전과 후의 전략은 완전히 달랐고, 추측으로 세운 가설이 아니라 사용자의 조건에서 출발해야 문제가 풀린다는 것을 배웠습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pager" aria-label="다른 파일"><a href="#tving">← Prev · File 02 TVING 공개예정탭</a><a href="#poppin">Next · File 01 POPPIN →</a></nav>
+</div></template>
 
 </div>
 
@@ -561,4 +575,5 @@
 
 <script src="js/poppin.js"></script>
 <script src="js/tving.js"></script>
+<script src="js/willchair.js"></script>
 </body></html>

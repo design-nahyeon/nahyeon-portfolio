@@ -1,20 +1,5 @@
 (function(){
   var views=['poppin','tving','willchair'];
-  /* 윌체어: 준비 중 안내 */
-  (function(){
-    var st=document.createElement('style');
-    st.textContent='.soon-toast{position:fixed;left:50%;bottom:3rem;transform:translate(-50%,.75rem);background:rgba(29,29,31,.94);color:#fff;font-size:.875rem;font-weight:600;letter-spacing:-.01em;padding:.8125rem 1.375rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9999;white-space:nowrap;max-width:calc(100vw - 2rem)}.soon-toast.on{opacity:1;transform:translate(-50%,0)}';
-    document.head.appendChild(st);
-    var t=document.createElement('div');t.className='soon-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.textContent='이 프로젝트는 아직 준비 중입니다';document.body.appendChild(t);
-    var tm=null;
-    document.addEventListener('click',function(e){
-      var a=null,p=e.composedPath?e.composedPath():[e.target];
-      for(var i=0;i<p.length;i++){var n=p[i];if(n&&n.tagName==='A'&&n.getAttribute('href')==='#willchair'){a=n;break}}
-      if(!a)return;
-      e.preventDefault();e.stopPropagation();
-      t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2200);
-    },true);
-  })();
   var home=document.getElementById('home');
   var bar=document.getElementById('progress');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,7 +22,7 @@
     var id=views.indexOf(h)>-1?h:null;
     home.hidden=!!id;
     views.forEach(function(v){document.getElementById(v).hidden=(v!==id)});
-    bar.hidden=!id;cur=id;document.body.classList.toggle('is-home',!id);document.documentElement.classList.toggle('pp-on',id==='poppin');document.documentElement.classList.toggle('tv-on',id==='tving');
+    bar.hidden=!id;cur=id;document.body.classList.toggle('is-home',!id);document.documentElement.classList.toggle('pp-on',id==='poppin');document.documentElement.classList.toggle('tv-on',id==='tving');document.documentElement.classList.toggle('wc-on',id==='willchair');
     document.querySelectorAll('.fd .fb').forEach(function(f){if(typeof shape==='function')shape(f)});
     if(h==='home'||h===''||id){window.scrollTo(0,0)}
     spy();
