@@ -157,4 +157,12 @@
   var primed=false;
   function prime(){if(primed)return;primed=true;[1,2,3].forEach(function(i){var v=vids[i];try{var p=v.play();if(p&&p.then)p.then(function(){if(!v.dataset.live){v.pause();v.currentTime=0}}).catch(function(){})}catch(e){}})}
   document.addEventListener('pointerdown',prime,{capture:true,once:true});
+
+  /* ---- index rail (same behaviour as POPPIN): click to scroll, highlight the section in view ---- */
+  var rlinks=[].slice.call(R.querySelectorAll('#rail a'));
+  var rsecs=rlinks.map(function(a){return R.getElementById(a.getAttribute('data-t'))});
+  var rreduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  rlinks.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();var s=rsecs[i];if(!s)return;var h=s.querySelector('.sh')||s;h.scrollIntoView({behavior:rreduce?'auto':'smooth',block:'start'})})});
+  function rspy(){if(location.hash!=='#tving')return;var y=window.innerHeight*.35,idx=0;rsecs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)idx=i});rlinks.forEach(function(a,i){a.classList.toggle('on',i===idx)})}
+  addEventListener('scroll',rspy,{passive:true});addEventListener('hashchange',function(){setTimeout(rspy,60)});rspy();
 })();

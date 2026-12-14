@@ -210,3 +210,16 @@ section{padding:10.625rem 0 0}
 .pc-btn.dn{background:#272727;color:#6e6e6e;pointer-events:none}
 .pc-btn.lock{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.pc-cup.in{animation-duration:.01s}.pc-fx{transition:none}}
+/* index rail - same layout as the POPPIN detail (200 rail + 984 content), shown above 1200px */
+.rail{display:none}
+@media (min-width:1201px){
+ .tv-body{max-width:81rem;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:12.5rem minmax(0,61.5rem);column-gap:4rem;justify-content:space-between;align-items:start}
+ .tv-body>.wrap{max-width:none;margin:0;padding:0;min-width:0}
+ .rail{position:sticky;top:6rem;margin-top:9.9rem;display:flex;flex-direction:column}
+}
+.rail .idx{padding:.71875rem 0 .475rem;font-family:'DM Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:.75rem;line-height:1rem;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase}
+.rail a{display:flex;gap:.625rem;padding:.5rem 0 .5625rem .625rem;border-left:.125rem solid var(--line);font-family:'DM Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:.75rem;line-height:1.0625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color .2s,border-color .2s}
+.rail a b{font-weight:500;min-width:1rem}
+.rail a:hover{color:#fff}
+.rail a.on{color:#fff;border-left-color:var(--red)}
+.sh{scroll-margin-top:6rem}
