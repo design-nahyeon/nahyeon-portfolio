@@ -347,6 +347,21 @@
     arm();window.addEventListener('hashchange',function(){setTimeout(arm,50)});
   })();
 
+  /* home info bubble: opens on mouse hover or keyboard focus, toggles on tap; closes on leave, blur, outside tap or Esc */
+  (function(){
+    var w=document.getElementById('webInfo');if(!w)return;
+    var b=w.querySelector('button'),touch=false;
+    function set(on){w.classList.toggle('on',on)}
+    w.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')set(true)});
+    w.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')set(false)});
+    b.addEventListener('pointerdown',function(e){touch=e.pointerType!=='mouse'});
+    b.addEventListener('click',function(){if(touch)set(!w.classList.contains('on'));else set(true);touch=false});
+    b.addEventListener('focus',function(){if(b.matches(':focus-visible'))set(true)});
+    b.addEventListener('blur',function(){set(false)});
+    document.addEventListener('pointerdown',function(e){if(!w.contains(e.target))set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  })();
+
   /* theme toggle */
   (function(){
     var r=document.documentElement,b=document.getElementById('themeTg'),mq=matchMedia('(prefers-color-scheme:dark)');

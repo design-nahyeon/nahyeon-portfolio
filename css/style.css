@@ -582,3 +582,32 @@ html.wc-on .bar .logo i::after{background:#E56B52}
 html.wc-on .bar .nav a,html.wc-on .bar .theme-tg{color:#6E5750}
 html.wc-on .bar .nav a:hover,html.wc-on .bar .theme-tg:hover{color:#3B2823;background:rgba(229,107,82,.1)}
 html.wc-on .progress{background:#F8B8A8}
+
+/* About Me: how I work. Three rows (label / headline / text) between the title and the star map */
+.way{list-style:none;margin:3.4375rem 0 0;padding:0}
+.way li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,5fr);column-gap:2rem;align-items:baseline;padding:2.25rem 0;border-top:.0625rem solid color-mix(in srgb,var(--h-ink) 12%,transparent)}
+.way .k{font-family:var(--f-disp);font-size:1rem;line-height:1.5rem;color:var(--h-ink2)}
+.way h3{margin:0;font-family:var(--f-h);font-size:1.75rem;font-weight:600;line-height:1.35;letter-spacing:-.04em;color:var(--h-ink);word-break:keep-all}
+.way p{margin:0;font-family:var(--f-body);font-size:1.125rem;line-height:1.75;letter-spacing:-.01em;color:var(--h-ink2);word-break:keep-all;text-wrap:pretty}
+@media (max-width:960px){
+  .way{margin-top:2.25rem}
+  .way li{grid-template-columns:1fr;row-gap:.625rem;padding:1.75rem 0}
+  .way h3{font-size:1.5rem}
+  .way p{font-size:1rem}
+}
+
+/* Home, top right: info icon with a speech bubble ("best viewed on desktop web"). js/main.js toggles .on */
+.h-hero{position:relative}
+/* opening a #home link starts at the very top, so the icon is not left under the sticky header */
+#home{scroll-margin-top:6rem}
+.web-info{position:absolute;right:-.375rem;top:1.25rem;z-index:6}
+.web-info button{appearance:none;border:0;background:none;cursor:pointer;display:grid;place-items:center;width:2.125rem;height:2.125rem;padding:0;border-radius:50%;color:var(--h-ink2);transition:color .15s,background .15s}
+.web-info button svg{width:1.25rem;height:1.25rem}
+.web-info button:hover,.web-info.on button{color:var(--h-ink);background:var(--card)}
+.web-info button:focus-visible{outline:.125rem solid var(--h-ink);outline-offset:.125rem}
+.web-info .tip{position:absolute;right:0;top:calc(100% + .625rem);width:max-content;max-width:calc(100vw - 2rem);box-sizing:border-box;margin:0;padding:.875rem 1.125rem;border-radius:.875rem;background:var(--h-ink);color:color-mix(in srgb,var(--home-bg) 78%,var(--h-ink));font-family:var(--f-body);font-size:.9375rem;line-height:1.6;letter-spacing:-.01em;text-align:left;word-break:keep-all;opacity:0;visibility:hidden;transform:translateY(-.25rem) scale(.97);transform-origin:calc(100% - 1.0625rem) 0;transition:opacity .18s,transform .18s cubic-bezier(.2,.7,.2,1),visibility .18s}
+.web-info .tip b{display:block;font-weight:600;color:var(--home-bg)}
+.web-info .tip::before{content:"";position:absolute;right:.6875rem;top:-.3125rem;width:.75rem;height:.75rem;border-radius:.1875rem 0 0 0;background:inherit;transform:rotate(45deg)}
+.web-info .tip::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:.75rem}
+.web-info.on .tip{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.web-info .tip{transition:none;transform:none}}

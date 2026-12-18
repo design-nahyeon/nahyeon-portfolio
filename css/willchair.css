@@ -355,7 +355,7 @@ h2 em{font-weight:500;color:#E56B52}
 .hs .bd{left:var(--bx,-11px);top:var(--by,-11px);border-radius:50%;box-shadow:inset 0 0 0 1px #fff}
 /* 배테랑 recruit: plain list under a rule, aligned with the phones */
 .recruit.s2rec{margin:calc(31px*var(--k,1)) 0 0 calc(435px*var(--k,1));max-width:39.75rem;padding:0;background:none;border:0;border-radius:0}
-.s2rec h5{padding:.125rem 0 .875rem .3125rem;border-bottom:1px solid rgba(110,87,80,.22);font-size:1.125rem;line-height:1.1875rem;font-weight:400;letter-spacing:.105rem;color:#E56B52}
+.s2rec h5{padding:.125rem 0 .875rem .3125rem;border-bottom:1px solid rgba(110,87,80,.22);font-size:1.125rem;line-height:1.1875rem;font-weight:700;letter-spacing:.105rem;color:#E56B52}
 .s2rec dl{grid-template-columns:5.25rem 1fr;gap:.375rem 0;margin-top:1.25rem;padding-left:.3125rem;font-size:1rem;line-height:1.6}
 .s2rec dt{font-weight:700;color:#A08B84}
 .s2rec dd{font-weight:300;color:#6E5750}
@@ -408,3 +408,20 @@ h2 em{font-weight:500;color:#E56B52}
 .sg{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),background-color .3s ease}
 .sg.d1{transition-delay:.1s,.1s,0s}
 .sg:hover{background-color:rgba(255,255,255,.8)}
+
+/* index rail (same look and behaviour as TVING / POPPIN), shown above 1200px. It sits in the left margin next to the
+   67.5rem content column, so the content keeps its place. overflow clip (not hidden) lets the rail stick */
+.wc{overflow-x:clip;display:flow-root}
+.wc-body{position:relative}
+.rail-col{display:none}
+@media (min-width:1201px){
+  .rail-col{display:block;position:absolute;z-index:2;top:7.5rem;bottom:7.5rem;left:max(1.25rem,calc(50% - 33.75rem - 14.5rem));width:9rem;pointer-events:none}
+  .rail{position:sticky;top:6rem;display:flex;flex-direction:column;pointer-events:auto}
+}
+.rail .idx{padding:.71875rem 0 .475rem;font-family:'DM Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:.75rem;line-height:1rem;letter-spacing:.08em;color:#8A746C;text-transform:uppercase}
+.rail a{display:flex;gap:.625rem;padding:.5rem 0 .5625rem .625rem;border-left:.125rem solid #EBD3C8;font-family:'DM Mono',ui-monospace,Menlo,monospace;font-weight:500;font-size:.75rem;line-height:1.0625rem;letter-spacing:.08em;text-transform:uppercase;color:#8A746C;text-decoration:none;transition:color .2s,border-color .2s}
+.rail a b{font-weight:500;min-width:1rem}
+.rail a:hover{color:var(--ink)}
+.rail a.on{color:var(--ink);border-left-color:var(--coral-d)}
+.rail a:focus-visible{outline:.125rem solid var(--coral-d);outline-offset:.125rem}
+.pill,.bq,.stg-l{scroll-margin-top:6rem}

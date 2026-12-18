@@ -66,4 +66,14 @@
     document.addEventListener('click',function(){ if(touch) hide(); });
   });
   })();
+
+  /* ---- index rail (same behaviour as TVING): click to scroll, highlight the section in view ---- */
+  (function(){
+    var links=[].slice.call(R.querySelectorAll('#rail a'));
+    var secs=links.map(function(a){return R.getElementById(a.getAttribute('data-t'))});
+    var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();var s=secs[i];if(!s)return;(s.querySelector('.pill,.bq,.stg-l')||s).scrollIntoView({behavior:still?'auto':'smooth',block:'start'})})});
+    function spy(){if(location.hash!=='#willchair')return;var y=innerHeight*.35,idx=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)idx=i});links.forEach(function(a,i){a.classList.toggle('on',i===idx)})}
+    addEventListener('scroll',spy,{passive:true});addEventListener('hashchange',function(){setTimeout(spy,60)});spy();
+  })();
 })();
