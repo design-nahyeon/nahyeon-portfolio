@@ -20,6 +20,8 @@
 </header>
 
 
+<div class="soon-toast" id="soonToast" role="status"></div>
+
 <div class="wrap">
 
 <!-- ================= HOME ================= -->
@@ -50,9 +52,10 @@
       <button class="chip" data-f="ui" aria-pressed="false">UX/UI 디자인</button>
       <button class="chip" data-f="research" aria-pressed="false">리서치</button>
       <button class="chip" data-f="ut" aria-pressed="false">사용성 테스트</button>
-      <button class="chip" data-f="motion" aria-pressed="false">모션 디자인</button>
+      <button class="chip" data-f="motion" aria-pressed="false">마이크로 인터랙션</button>
     </div>
-    <div class="gfiles">
+    <div class="gwrap">
+    <div class="gfiles" id="gfiles">
       <a class="gfile" href="#poppin" data-k="ui research ut motion">
         <figure class="th" role="img" aria-label="POPPIN 앱 홈 화면과 팝업 찾기 화면" style="background:#F3F4F6 url(img/th-poppin.webp) center/cover no-repeat"></figure>
         <div class="tx">
@@ -80,6 +83,18 @@
           <span class="go">파일 열기 <b>→</b></span>
         </div>
       </a>
+      <a class="gfile" href="#home" role="button" data-k="ui" data-soon>
+        <figure class="th" aria-hidden="true"></figure>
+        <div class="tx">
+          <h3>미리디</h3>
+          <p class="one">미리디 AI 교육 랜딩 페이지의 UX/UI를 디자인했습니다.</p>
+          <div class="res"><div><span>기간</span><span>2026.11 – 2027.01</span></div><div><span>결과</span><span></span></div></div>
+          <span class="go">파일 열기 <b>→</b></span>
+        </div>
+      </a>
+    </div>
+    <button class="gnav prev" id="gPrev" type="button" aria-label="이전 프로젝트 보기" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <button class="gnav next" id="gNext" type="button" aria-label="다음 프로젝트 보기" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
     </div>
   </section>
 
@@ -96,7 +111,10 @@
   <section class="h-sec" id="contact">
     <h2>Contact</h2>
     <p id="mail">imnahyeon.k@gmail.com</p>
-    <button class="copy" id="copy" type="button">Copy Email</button>
+    <div class="c-act">
+      <button class="copy" id="copy" type="button">Copy Email</button>
+      <a class="copy" href="https://blog.naver.com/hihelio_" target="_blank" rel="noopener noreferrer" aria-label="Blog (새 탭에서 열림)">Blog <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 
   <div class="h-foot">방문해 주셔서 감사합니다 · © 2026 Kim Nahyeon</div>

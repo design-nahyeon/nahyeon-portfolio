@@ -95,7 +95,7 @@
   /* copy email */
   var cb=document.getElementById('copy'),mail=document.getElementById('mail');
   cb.addEventListener('click',function(){
-    var t=mail.textContent;
+    var t=mail.textContent;cb.style.minWidth=cb.offsetWidth+'px'; /* keep the width while the label changes, so Blog does not move */
     function done(){cb.textContent='Copied';setTimeout(function(){cb.textContent='Copy Email'},1600);launch()}
     function fallback(){var r=document.createRange();r.selectNodeContents(mail);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='Selected'}
     try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
@@ -345,6 +345,33 @@
       });
     }
     arm();window.addEventListener('hashchange',function(){setTimeout(arm,50)});
+  })();
+
+  /* projects carousel: side arrows move one card; an arrow is off when there is nothing more on its side */
+  (function(){
+    var g=document.getElementById('gfiles'),p=document.getElementById('gPrev'),n=document.getElementById('gNext');if(!g||!p||!n)return;
+    var still=matchMedia('(prefers-reduced-motion:reduce)');
+    function sync(){
+      var max=g.scrollWidth-g.clientWidth,f=document.activeElement;
+      p.disabled=g.scrollLeft<4;n.disabled=g.scrollLeft>max-4;
+      if(f===n&&n.disabled&&!p.disabled)p.focus({preventScroll:true});else if(f===p&&p.disabled&&!n.disabled)n.focus({preventScroll:true});
+    }
+    function go(d){var c=g.children;g.scrollBy({left:d*(c[1].offsetLeft-c[0].offsetLeft),behavior:still.matches?'auto':'smooth'})}
+    p.addEventListener('click',function(){go(-1)});n.addEventListener('click',function(){go(1)});
+    g.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);
+    if(window.ResizeObserver)new ResizeObserver(sync).observe(g);
+    sync();
+  })();
+
+  /* cards without a page yet (data-soon): show a short message instead of opening */
+  (function(){
+    var t=document.getElementById('soonToast'),tm=0;if(!t)return;
+    function show(e){e.preventDefault();e.stopPropagation();t.textContent='이 프로젝트는 준비 중입니다.';t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2400)}
+    document.querySelectorAll('[data-soon]').forEach(function(a){
+      a.addEventListener('click',show);
+      a.addEventListener('keydown',function(e){if(e.key===' ')show(e)});
+    });
+    addEventListener('hashchange',function(){t.classList.remove('on')});
   })();
 
   /* home info bubble: opens by itself on first entry, then on mouse hover or keyboard focus, toggles on tap; closes on leave, blur, outside tap or Esc */
