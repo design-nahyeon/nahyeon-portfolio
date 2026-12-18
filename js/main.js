@@ -347,7 +347,7 @@
     arm();window.addEventListener('hashchange',function(){setTimeout(arm,50)});
   })();
 
-  /* home info bubble: opens on mouse hover or keyboard focus, toggles on tap; closes on leave, blur, outside tap or Esc */
+  /* home info bubble: opens by itself on first entry, then on mouse hover or keyboard focus, toggles on tap; closes on leave, blur, outside tap or Esc */
   (function(){
     var w=document.getElementById('webInfo');if(!w)return;
     var b=w.querySelector('button'),touch=false;
@@ -360,6 +360,18 @@
     b.addEventListener('blur',function(){set(false)});
     document.addEventListener('pointerdown',function(e){if(!w.contains(e.target))set(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+    /* first time home is on screen after a page load: open by itself once, close after 4s. Any pointer or focus on it cancels the timer */
+    var shown=false,t=0;
+    function stop(){clearTimeout(t);t=0}
+    ['pointerenter','pointerdown','focusin'].forEach(function(n){w.addEventListener(n,stop)});
+    function auto(){
+      if(shown||t)return;
+      t=setTimeout(function(){
+        t=0;if(shown||!w.offsetWidth||scrollY>40)return;
+        shown=true;set(true);t=setTimeout(function(){t=0;set(false)},4000);
+      },900);
+    }
+    auto();addEventListener('hashchange',auto);
   })();
 
   /* theme toggle */
