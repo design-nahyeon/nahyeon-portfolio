@@ -210,13 +210,29 @@ footer.nav a{text-decoration:none;color:var(--sub)}footer.nav a:hover{color:var(
 :host([data-eff="dark"]) .sw div:nth-child(4){color:#D79BE3!important}
 :host([data-eff="dark"]) .tm .b{color:var(--sub)}
 
-/* banner: layered, rises from below */
-.bn{position:relative;width:100%;aspect-ratio:1920/934;overflow:hidden;background:#8A86E0 url(../img/bn-bg.webp) center/100% 100% no-repeat}
+/* banner (Figma POPPIN_Cover 1920x860): --u = 1px of the 1920 artboard. Background is baked, phones / meta / logo rise in */
+.bn{position:relative;width:100%;aspect-ratio:1920/860;overflow:hidden;container-type:inline-size;background:#8A86E0 url(../img/bn-cover-bg.webp) center/cover no-repeat}
+.bn>*{--u:calc(100cqw/1920)}
 .bn .ly{position:absolute;max-width:none;opacity:0;will-change:transform,opacity}
-.bn .lt{left:36.302%;top:26.767%;width:46.406%;height:auto}
-.bn .lp{left:15.469%;top:28.908%;width:32.656%;height:auto}
-.bn.play .lt{animation:bnUp 1.05s cubic-bezier(.16,.84,.24,1) .2s both}
-.bn.play .lp{animation:bnUp2 1.2s cubic-bezier(.16,.84,.24,1) .5s both}
+.bn .lp{left:calc(var(--u)*897);top:calc(var(--u)*189);width:calc(var(--u)*683);height:auto}
+.bn .lm{left:calc(var(--u)*341);top:calc(var(--u)*663);display:flex;flex-direction:column;gap:calc(var(--u)*18);font-family:'Pretendard Variable',Pretendard,var(--font);font-size:calc(var(--u)*18);line-height:1.3;color:#fff;text-shadow:0 0 calc(var(--u)*20) rgba(0,0,0,.15)}
+.bn .lm div{display:flex}
+.bn .lm dt{flex:none;width:calc(var(--u)*120);font-weight:600}
+.bn .lm dd{font-weight:400;white-space:nowrap}
+.bn .lg{left:calc(var(--u)*1580);top:calc(var(--u)*738);width:calc(var(--u)*161.172);height:calc(var(--u)*48)}
+.bn .lg img{position:absolute;max-width:none}/* SVGs include their shadow margin, hence the negative offsets */
+.bn .gi{left:calc(var(--u)*-20.074);top:calc(var(--u)*-16.728);width:calc(var(--u)*88.149);height:calc(var(--u)*88.149)}
+.bn .gt{left:calc(var(--u)*54.106);top:calc(var(--u)*6.78);width:calc(var(--u)*113.755);height:calc(var(--u)*34.44)}
+.bn.play .lp{animation:bnUp2 1.2s cubic-bezier(.16,.84,.24,1) .2s both}
+.bn.play .lm,.bn.play .lg{animation:bnUp 1.05s cubic-bezier(.16,.84,.24,1) .5s both}
+@media(prefers-reduced-motion:reduce){.bn .ly{opacity:1}}
+@media(max-width:760px){
+  .bn{aspect-ratio:4/5}
+  .bn .lp{left:18cqw;top:20cqw;width:64cqw}
+  .bn .lm{left:1.5rem;top:auto;bottom:1.5rem;gap:.25rem;font-size:.75rem}
+  .bn .lm dt{width:5.25rem}
+  .bn .lg{display:none}
+}
 @keyframes bnUp{from{opacity:0;transform:translateY(38%)}to{opacity:1;transform:none}}
 @keyframes bnUp2{from{opacity:0;transform:translateY(46%)}to{opacity:1;transform:none}}
 
